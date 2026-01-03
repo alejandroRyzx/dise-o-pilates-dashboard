@@ -9,6 +9,8 @@ import Notificaciones from './pages/Notificaciones';
 import DetalleNotificacion from './pages/DetalleNotificacion';
 import DetalleReserva from './pages/DetalleReserva';
 import ReservaConfirmada from './pages/ReservaConfirmada';
+import Checkout from './pages/Checkout';
+import PasarelaPago from './pages/PasarelaPago';
 import AppLayout from './components/layout/AppLayout';
 
 // Component to handle theme color changes
@@ -62,6 +64,9 @@ function App() {
           <Route path="/notificaciones" element={<Notificaciones />} />
           <Route path="/notificaciones/:id" element={<DetalleNotificacion />} />
         </Route>
+        
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/pasarela-pago" element={<PasarelaPago />} />
         
         {/* Redirect unknown routes to Home */}
         <Route path="*" element={<Navigate to="/" />} />
