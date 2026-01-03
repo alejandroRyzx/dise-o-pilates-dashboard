@@ -1,0 +1,121 @@
+import { useEffect, useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
+
+const Modal = ({ isOpen, onClose, children, position = 'center' }) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
+  const [isAnimatingIn, setIsAnimatingIn] = useState(false);
+  const [isClosingDrag, setIsClosingDrag] = useState(false);
+
+  // Drag-to-dismiss logic
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStartY = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsClosingDrag(false);
+      setDragOffset(0);
+      setShouldRender(true);
+      setIsAnimatingIn(true);
+      requestAnimationFrame(() => setIsVisible(true));
+      document.body.style.overflow = 'hidden';
+
+      // Remove animation class after duration to prevent conflicts with drag
+      const timer = setTimeout(() => setIsAnimatingIn(false), 300);
+      return () => clearTimeout(timer);
+
+    } else {
+      setIsVisible(false);
+      const timer = setTimeout(() => {
+        setShouldRender(false);
+        setDragOffset(0); 
+        document.body.style.overflow = 'unset';
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
+  const handleTouchStart = (e) => {
+    touchStartY.current = e.touches[0].clientY;
+    setIsDragging(true);
+    setIsAnimatingIn(false); 
+  };
+
+  const handleTouchMove = (e) => {
+    if (touchStartY.current === null) return;
+    const currentY = e.touches[0].clientY;
+    const diff = currentY - touchStartY.current;
+    
+    if (diff > 0) {
+      setDragOffset(diff);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    touchStartY.current = null;
+    
+    if (dragOffset > 100) {
+      // Smooth exit: continue movement off-screen
+      setIsClosingDrag(true);
+      setDragOffset(window.innerHeight); // Push completely off screen
+      
+      // Fade out backdrop IMMEDIATELY while card slides out
+      setIsVisible(false);
+
+      setTimeout(() => {
+          onClose();
+      }, 300); 
+    } else {
+      setDragOffset(0);
+    }
+  };
+
+  if (!shouldRender) return null;
+
+  return createPortal(
+    <div className="absolute inset-0 z-50 flex items-end justify-center px-4 pb-6">
+      <div 
+        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`} 
+        onClick={onClose}
+      />
+      <div 
+        className={`
+        relative bg-white w-full max-w-[375px]
+        rounded-[35px] shadow-2xl overflow-hidden mb-safe sm:pt-12
+        ${isVisible && isAnimatingIn ? 'animate-slide-up' : ''}
+        ${!isVisible && !isClosingDrag && !isAnimatingIn ? 'animate-slide-down' : ''}
+        ${!isVisible && isAnimatingIn ? 'opacity-0' : ''}
+        `}
+        style={{ 
+            transform: (isVisible && !isAnimatingIn) || isClosingDrag ? `translateY(${dragOffset}px)` : undefined, 
+            transition: isDragging ? 'none' : 'transform 0.3s ease-out' 
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+         {/* Close Button (Desktop/Web only) */}
+         <button 
+            onClick={onClose}
+            className="hidden sm:block absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-700 z-10"
+         >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+         </button>
+
+         {/* Close handle (Mobile only) */}
+         <div className="w-full h-8 flex items-center justify-center pt-3 pb-1 sm:hidden">
+            <div className="w-10 h-1 bg-gray-300 rounded-full" />
+         </div>
+        {children}
+      </div>
+    </div>,
+    document.getElementById('root')
+  );
+};
+
+export default Modal;

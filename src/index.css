@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply h-full w-full m-0 p-0 overflow-hidden;
+    background-color: #477C91; /* Match BottomNav color */
+  }
+
+  #root {
+    @apply h-full w-full overflow-hidden relative mx-auto;
+    background-color: #477C91;
+    /* Support for safe area on iOS */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: 0;
+  }
+
+  /* Desktop View Simulation */
+  @media (min-width: 640px) {
+    body {
+      @apply bg-black flex items-center justify-center py-4; /* Restore black framing only for desktop */
+    }
+
+    #root {
+      @apply h-[844px] w-[390px] shadow-2xl;
+      padding-top: 0;
+      padding-bottom: 0;
+      /* Dimensions similar to iPhone 12/13/14 Pro but rectangular */
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFallShort {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(40vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseOnce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-drawCheck {
+  animation: drawCheck 0.6s ease-out 0.3s forwards;
+}
+
+.animate-confettiFall {
+  animation: confettiFall 3s ease-in forwards;
+}
+
+.animate-confettiFallShort {
+  animation: confettiFallShort 3s ease-in infinite;
+}
+
+.animate-pulse-once {
+  animation: pulseOnce 0.6s ease-out;
+}

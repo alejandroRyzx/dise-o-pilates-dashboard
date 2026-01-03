@@ -1,0 +1,50 @@
+import { useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import Navbar from './Navbar';
+import BottomNav from './BottomNav';
+import QrModal from '../modals/QrModal';
+import IconButton from '../ui/IconButton';
+
+const AppLayout = () => {
+  const [isQrOpen, setIsQrOpen] = useState(false);
+  const location = useLocation();
+
+  // Define background colors for different routes
+  const getBackgroundColor = () => {
+    const routeColors = {
+      '/': '#F5F2EF',
+      '/reservas': '#CBE4EE',
+      '/paquetes': '#CBE4EE',
+      '/mi-cuenta': '#CBE4EE',
+      '/reserva-confirmada': '#A8E6CF', // Verde para página de confirmación
+    };
+    
+    // Check if it's a notification or reservation detail route
+    if (location.pathname.startsWith('/notificaciones') || location.pathname.startsWith('/reserva/')) {
+      return '#CBE4EE';
+    }
+    
+    return routeColors[location.pathname] || '#F5F2EF';
+  };
+
+  const isConfirmationPage = location.pathname === '/reserva-confirmada';
+
+  return (
+    <div 
+      className="flex flex-col h-full w-full relative" 
+      style={{ 
+        transform: 'translate(0)',
+        backgroundColor: getBackgroundColor()
+      }}
+    >
+      {!isConfirmationPage && <Navbar />}
+      <main className="flex-1 overflow-y-auto overflow-x-hidden relative">
+        <Outlet />
+      </main>
+      {!isConfirmationPage && <BottomNav onQrClick={() => setIsQrOpen(true)} />}
+      <QrModal isOpen={isQrOpen} onClose={() => setIsQrOpen(false)} />
+    </div>
+  );
+};
+
+export default AppLayout;
