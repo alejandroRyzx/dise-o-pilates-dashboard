@@ -13,7 +13,7 @@ import ClockArenaIcon from '../assets/icons/clockarena.svg';
 const HourglassIcon = ({ className }) => (
     <img 
         src={ClockArenaIcon}
-        alt="En espera 1"
+        alt="En espera "
         className={`${className} animate-spin-slow`}
     />
 );
