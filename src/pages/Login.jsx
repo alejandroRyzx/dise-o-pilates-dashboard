@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Typography from '../components/ui/Typography';
 import Button from '../components/ui/Button';
 import AppleIconSvg from '../assets/icons/appleicon.svg';
+import { auth, googleProvider, signInWithPopup } from '../lib/firebase';
 
 // SVG Icons
 const GoogleIcon = () => (
@@ -25,6 +26,26 @@ const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
     navigate('/');
+  };
+
+  const handleGoogleLogin = async () => {
+      try {
+          const result = await signInWithPopup(auth, googleProvider);
+          const user = result.user;
+          console.log("Logged in user:", user);
+          // Store basic info if needed
+          localStorage.setItem('userEmail', user.email);
+          localStorage.setItem('userName', user.displayName);
+          localStorage.setItem('userPhoto', user.photoURL);
+          localStorage.setItem('userRole', 'client'); // Default role
+          
+          navigate('/');
+      } catch (error) {
+          console.error("Error during Google login:", error);
+          if (error.code !== 'auth/popup-closed-by-user') {
+            alert("Error al iniciar sesión con Google. Por favor, inténtalo de nuevo.");
+          }
+      }
   };
 
   return (
@@ -78,7 +99,10 @@ const Login = () => {
 
           {/* Social Buttons */}
           <div className="flex flex-col gap-4 mb-8">
-              <button className="flex items-center justify-center gap-3 w-full border border-gray-300 rounded-[30px] py-3.5 hover:bg-gray-50 transition-colors">
+              <button 
+                onClick={handleGoogleLogin}
+                className="flex items-center justify-center gap-3 w-full border border-gray-300 rounded-[30px] py-3.5 hover:bg-gray-50 transition-colors"
+              >
                   <GoogleIcon />
                   <span className="text-gray-700 text-[14px] font-medium">Continuar con Google</span>
               </button>
@@ -105,10 +129,10 @@ const Login = () => {
 
           {/* Instructor Login */}
           <button 
-              className="w-full border-2 border-[#2F4156] text-[#2F4156] rounded-[30px] py-3.5 text-[15px] font-bold hover:bg-[#2F4156]/5 transition-colors"
-              onClick={() => console.log('Instructor login clicked')}
+              className="w-full text-[#2F4156] py-2 text-[15px] font-bold hover:opacity-80 transition-opacity underline decoration-1 underline-offset-4"
+              onClick={() => navigate('/login-instructor')}
           >
-              Iniciar sesión como instructor
+              Continuar como instructor
           </button>
 
       </div>

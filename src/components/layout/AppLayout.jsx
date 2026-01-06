@@ -11,8 +11,9 @@ const AppLayout = () => {
 
   // Define background colors for different routes
   const getBackgroundColor = () => {
+    const userRole = localStorage.getItem('userRole');
     const routeColors = {
-      '/': '#F5F2EF',
+      '/': userRole === 'instructor' ? '#CBE4EE' : '#F5F2EF',
       '/reservas': '#CBE4EE',
       '/paquetes': '#CBE4EE',
       '/mi-cuenta': '#CBE4EE',
@@ -24,10 +25,13 @@ const AppLayout = () => {
       return '#CBE4EE';
     }
     
-    return routeColors[location.pathname] || '#F5F2EF';
+    return routeColors[location.pathname] || (userRole === 'instructor' ? '#CBE4EE' : '#F5F2EF');
   };
 
   const isConfirmationPage = location.pathname === '/reserva-confirmada';
+  const isScannerPage = location.pathname === '/scanner-instructor';
+  const userRole = localStorage.getItem('userRole');
+  const isInstructorHome = location.pathname === '/' && userRole === 'instructor';
 
   return (
     <div 
@@ -37,11 +41,11 @@ const AppLayout = () => {
         backgroundColor: getBackgroundColor()
       }}
     >
-      {!isConfirmationPage && <Navbar />}
+      {!isConfirmationPage && !isScannerPage && <Navbar />}
       <main className="flex-1 overflow-y-auto overflow-x-hidden relative">
         <Outlet />
       </main>
-      {!isConfirmationPage && <BottomNav onQrClick={() => setIsQrOpen(true)} />}
+      {!isConfirmationPage && !isInstructorHome && !isScannerPage && <BottomNav onQrClick={() => setIsQrOpen(true)} />}
       <QrModal isOpen={isQrOpen} onClose={() => setIsQrOpen(false)} />
     </div>
   );

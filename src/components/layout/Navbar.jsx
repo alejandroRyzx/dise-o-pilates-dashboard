@@ -4,9 +4,11 @@ import IconButton from '../ui/IconButton';
 
 const Navbar = () => {
   const location = useLocation();
+  const userRole = localStorage.getItem('userRole');
   const isBlueHeader = ['/reservas', '/paquetes', '/mi-cuenta'].includes(location.pathname) || 
                        location.pathname.startsWith('/notificaciones') ||
-                       location.pathname.startsWith('/reserva');
+                       location.pathname.startsWith('/reserva') ||
+                       (location.pathname === '/' && userRole === 'instructor');
 
   return (
     <header className={`h-16 px-6 flex items-center justify-between sticky top-0 z-50 text-pilates-dark transition-all duration-300 ${isBlueHeader ? 'bg-[#CBE4EE]' : 'bg-pilates-background'}`}>
