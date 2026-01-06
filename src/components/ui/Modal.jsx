@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
-const Modal = ({ isOpen, onClose, children, position = 'center' }) => {
+const Modal = ({ isOpen, onClose, children, position = 'center', fullWidth = false, noPadding = false }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
   const [isAnimatingIn, setIsAnimatingIn] = useState(false);
@@ -75,31 +75,31 @@ const Modal = ({ isOpen, onClose, children, position = 'center' }) => {
   if (!shouldRender) return null;
 
   return createPortal(
-    <div className="absolute inset-0 z-50 flex items-end justify-center px-4 pb-6">
+    <div className={`absolute inset-0 z-50 flex ${position === 'center' ? 'items-center p-6' : 'items-end'} justify-center ${fullWidth && position !== 'center' ? 'px-0 pb-0' : 'px-4 pb-6'}`}>
       <div 
         className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`} 
         onClick={onClose}
       />
       <div 
         className={`
-        relative bg-white w-full max-w-[375px]
-        rounded-[35px] shadow-2xl overflow-hidden mb-safe sm:pt-12
-        ${isVisible && isAnimatingIn ? 'animate-slide-up' : ''}
-        ${!isVisible && !isClosingDrag && !isAnimatingIn ? 'animate-slide-down' : ''}
+        relative bg-white w-full ${fullWidth ? '' : 'max-w-[375px]'}
+        ${position === 'center' ? 'rounded-[30px]' : (fullWidth ? 'rounded-t-[40px]' : 'rounded-[35px]')} shadow-2xl overflow-hidden ${position !== 'center' ? 'mb-safe' : ''} ${!noPadding ? 'sm:pt-12' : ''}
+        ${isVisible && isAnimatingIn ? (position === 'center' ? 'animate-scaleIn' : 'animate-slide-up') : ''}
+        ${!isVisible && !isClosingDrag && !isAnimatingIn ? (position === 'center' ? 'animate-scale-out' : 'animate-slide-down') : ''}
         ${!isVisible && isAnimatingIn ? 'opacity-0' : ''}
         `}
         style={{ 
-            transform: (isVisible && !isAnimatingIn) || isClosingDrag ? `translateY(${dragOffset}px)` : undefined, 
+            transform: (isVisible && !isAnimatingIn && position !== 'center') || isClosingDrag ? `translateY(${dragOffset}px)` : undefined, 
             transition: isDragging ? 'none' : 'transform 0.3s ease-out' 
         }}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
+        onTouchStart={position !== 'center' ? handleTouchStart : undefined}
+        onTouchMove={position !== 'center' ? handleTouchMove : undefined}
+        onTouchEnd={position !== 'center' ? handleTouchEnd : undefined}
       >
          {/* Close Button (Desktop/Web only) */}
          <button 
             onClick={onClose}
-            className="hidden sm:block absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-700 z-10"
+            className={`hidden sm:block absolute ${noPadding ? 'top-6 right-6' : 'top-4 right-4'} p-2 text-gray-500 hover:text-gray-700 z-10`}
          >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -108,9 +108,11 @@ const Modal = ({ isOpen, onClose, children, position = 'center' }) => {
          </button>
 
          {/* Close handle (Mobile only) */}
-         <div className="w-full h-8 flex items-center justify-center pt-3 pb-1 sm:hidden">
-            <div className="w-10 h-1 bg-gray-300 rounded-full" />
-         </div>
+         {!noPadding && (
+            <div className="w-full h-8 flex items-center justify-center pt-3 pb-1 sm:hidden">
+               <div className="w-10 h-1 bg-gray-300 rounded-full" />
+            </div>
+         )}
         {children}
       </div>
     </div>,

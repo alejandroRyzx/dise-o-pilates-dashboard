@@ -1,8 +1,36 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import StaggeredMenu from '../animatedComponents/StaggeredMenu';
 import LogoPilates from '../../assets/Logo/Logo_pilates.svg';
 
 const HamburgerMenu = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState({
+    isAuthenticated: false,
+    userName: '',
+    userRole: ''
+  });
+
+  const refreshUser = () => {
+    setUser({
+      isAuthenticated: localStorage.getItem('isAuthenticated') === 'true',
+      userName: localStorage.getItem('userName') || '',
+      userRole: localStorage.getItem('userRole') || ''
+    });
+  };
+
+  useEffect(() => {
+    refreshUser();
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userRole');
+    setUser({ isAuthenticated: false, userName: '', userRole: '' });
+    navigate('/login');
+  };
+
   const InfoIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10"></circle>
@@ -44,29 +72,55 @@ const HamburgerMenu = () => {
   const commonClasses = "flex items-center justify-center gap-3 py-3 px-6 rounded-full border border-gray-400 text-gray-700 hover:bg-gray-50 transition-colors group";
 
   return (
-    <div className="w-12 h-12 relative z-50">
+    <div className="w-12 h-12 relative z-[99]">
       <StaggeredMenu 
         items={items}
         logoUrl={LogoPilates}
         position="left"
+        onMenuOpen={refreshUser}
         menuButtonColor="#2F4156"
         accentColor="#597C8E"
         isFixed={true}
         className="top-0 left-0"
+        extraContent={user.isAuthenticated ? (
+            <button 
+                onClick={handleLogout}
+                className={`${commonClasses} bg-white border-red-200 text-red-500 hover:bg-red-50 w-full mb-16`}
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span className="font-medium">Cerrar sesión</span>
+            </button>
+        ) : null}
       >
-        {/* Login Button passed as children */}
-        <Link 
-            to="/login" 
-            className={`${mobileClasses} ${webClasses} ${commonClasses}`}
-        >
-            <UserIcon />
-            <span className="font-medium">Iniciar sesión</span>
-        </Link>
+        {/* User Status Section */}
+        {user.isAuthenticated ? (
+            <div className="flex flex-col gap-4 w-full">
+                <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-[20px] border border-gray-100 w-full shadow-sm">
+                    <div className="w-12 h-12 bg-[#CBE4EE] rounded-full flex items-center justify-center text-[#2F4156] shrink-0">
+                        <UserIcon />
+                    </div>
+                    <div className="flex flex-col overflow-hidden">
+                        <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Panel Instructor</span>
+                        <span className="text-[17px] text-[#2F4156] font-bold truncate">Instructor {user.userName}</span>
+                    </div>
+                </div>
+            </div>
+        ) : (
+            <Link 
+                to="/login" 
+                className={`${mobileClasses} ${webClasses} ${commonClasses}`}
+            >
+                <UserIcon />
+                <span className="font-medium">Iniciar sesión</span>
+            </Link>
+        )}
       </StaggeredMenu>
     </div>
   );
 };
 
 export default HamburgerMenu;
-
-

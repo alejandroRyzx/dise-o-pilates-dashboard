@@ -20,6 +20,7 @@ export default {
         'slide-up': 'slideUp 0.3s ease-out forwards',
         'slide-down': 'slideDown 0.3s ease-in forwards',
         'fade-in': 'fadeIn 0.2s ease-out forwards',
+        'scale-out': 'scaleOut 0.2s ease-in forwards',
         'slide-in-left': 'slideInLeft 0.3s ease-out forwards',
         'spin-slow': 'spin 3s linear infinite',
       },
@@ -43,6 +44,10 @@ export default {
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        scaleOut: {
+          '0%': { opacity: '1', transform: 'scale(1)' },
+          '100%': { opacity: '0', transform: 'scale(0.95)' },
         }
       }
 

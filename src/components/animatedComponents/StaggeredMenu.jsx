@@ -18,7 +18,8 @@ const StaggeredMenu = ({
   closeOnClickAway = true,
   onMenuOpen,
   onMenuClose,
-  children
+  children,
+  extraContent
 }) => {
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -396,17 +397,17 @@ const StaggeredMenu = ({
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
-          className="staggered-menu-panel absolute top-0 left-0 h-full bg-white flex flex-col p-[4em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-[12px] pointer-events-auto"
+          className="staggered-menu-panel absolute top-0 left-0 h-full bg-white flex flex-col p-[2.5em_1.5em_2em_1.5em] overflow-y-auto z-10 backdrop-blur-[12px] pointer-events-auto"
           style={{ WebkitBackdropFilter: 'blur(12px)' }}
           aria-hidden={!open}
         >
              {/* Logo Inside Panel */}
              {logoUrl && (
-                <div className="mb-8 pl-2">
+                <div className="mb-4 pl-2">
                      <img
                         src={logoUrl}
                         alt="Logo"
-                        className="block w-[220px] h-auto object-contain"
+                        className="block w-[180px] h-auto object-contain"
                         draggable={false}
                     />
                 </div>
@@ -431,11 +432,18 @@ const StaggeredMenu = ({
                   <li className="sm-panel-itemWrap relative overflow-hidden leading-none" key={it.label + idx}>
                     <a
                       className="sm-panel-item relative text-black font-semibold text-[18px] cursor-pointer leading-tight tracking-normal transition-[background,color] duration-150 ease-linear inline-block no-underline pr-[1.4em]"
-                      href={it.link}
+                      href={it.link || '#'}
+                      onClick={(e) => {
+                          if (it.onClick) {
+                              e.preventDefault();
+                              it.onClick();
+                              closeMenu();
+                          }
+                      }}
                       aria-label={it.ariaLabel}
                       data-index={idx + 1}
                     >
-                      <span className="sm-panel-itemLabel inline-flex items-center gap-4 [transform-origin:50%_100%] will-change-transform">
+                      <span className={`sm-panel-itemLabel inline-flex items-center gap-4 [transform-origin:50%_100%] will-change-transform ${it.isLogout ? 'text-red-500' : ''}`}>
                         {it.icon && (
                           <span className="block w-6 h-6 min-w-[24px] flex items-center justify-center shrink-0">
                             {it.icon}
@@ -477,6 +485,13 @@ const StaggeredMenu = ({
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {/* Extra Content (e.g. Separated Logout Button) */}
+            {extraContent && (
+              <div className="mt-auto pt-4 flex justify-center">
+                {extraContent}
               </div>
             )}
           </div>
