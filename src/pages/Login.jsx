@@ -98,9 +98,17 @@ const Login = () => {
           {/* Guest Button */}
           <button 
               onClick={() => navigate('/')}
-              className="w-full bg-[#2F4156] text-white rounded-[30px] py-4 text-[16px] font-medium hover:bg-[#233242] transition-colors shadow-lg shadow-[#2F4156]/20"
+              className="w-full bg-[#2F4156] text-white rounded-[30px] py-4 text-[16px] font-medium hover:bg-[#233242] transition-colors shadow-lg shadow-[#2F4156]/20 mb-4"
           >
               Continuar como invitado
+          </button>
+
+          {/* Instructor Login */}
+          <button 
+              className="w-full border-2 border-[#2F4156] text-[#2F4156] rounded-[30px] py-3.5 text-[15px] font-bold hover:bg-[#2F4156]/5 transition-colors"
+              onClick={() => console.log('Instructor login clicked')}
+          >
+              Iniciar sesión como instructor
           </button>
 
       </div>
