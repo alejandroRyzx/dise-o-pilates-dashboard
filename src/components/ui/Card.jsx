@@ -1,6 +1,16 @@
-const Card = ({ children, className = '' }) => {
+const Card = ({ children, className = '', style = {}, ...props }) => {
+  const responsiveStyle = {
+    padding: 'clamp(12px, 3vw, 16px)',
+    borderRadius: 'clamp(15px, 4vw, 20px)',
+    ...style
+  };
+
   return (
-    <div className={`bg-white rounded-3xl p-6 shadow-sm mb-4 ${className}`}>
+    <div 
+      className={`bg-white shadow-sm ${className}`}
+      style={responsiveStyle}
+      {...props}
+    >
       {children}
     </div>
   );

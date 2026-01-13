@@ -5,6 +5,15 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    screens: {
+      'xs': '320px',   // Extra small devices (iPhone SE, etc.)
+      'sm': '375px',   // Small devices (iPhone 12/13 mini, etc.)
+      'md': '390px',   // Medium devices (iPhone 12/13/14 Pro, etc.)
+      'lg': '414px',   // Large devices (iPhone Plus, etc.)
+      'xl': '428px',   // Extra large devices (iPhone Pro Max, etc.)
+      'tablet': '640px', // Tablets and up
+      'desktop': '1024px', // Desktop and up
+    },
     extend: {
       colors: {
         pilates: {
@@ -15,6 +24,12 @@ export default {
           white: '#FFFFFF',
           background: '#F3EEEB', // Off-white background
         }
+      },
+      spacing: {
+        'safe-top': 'env(safe-area-inset-top)',
+        'safe-bottom': 'env(safe-area-inset-bottom)',
+        'safe-left': 'env(safe-area-inset-left)',
+        'safe-right': 'env(safe-area-inset-right)',
       },
       animation: {
         'slide-up': 'slideUp 0.3s ease-out forwards',

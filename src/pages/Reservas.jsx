@@ -10,22 +10,49 @@ const CalendarDay = ({ day, date, isSelected, badgeCount, isMarked, onClick }) =
   return (
     <div 
         onClick={onClick}
-        className={`flex flex-col items-center justify-center min-w-[45px] cursor-pointer z-10 transition-opacity duration-200 ${isSelected || isMarked ? 'opacity-100' : 'opacity-50'}`}
+        className={`flex flex-col items-center justify-center flex-shrink-0 cursor-pointer z-10 transition-all duration-200 ${isSelected || isMarked ? 'opacity-100' : 'opacity-50'}`}
+        style={{ 
+          minWidth: 'clamp(45px, 12vw, 55px)',
+          width: 'clamp(45px, 12vw, 55px)'
+        }}
     >
-        <span className="text-[#2F4156] text-[12px] font-medium mb-2">{day}</span>
+        <span className="text-[#2F4156] font-medium mb-2" style={{ fontSize: 'clamp(11px, 2.8vw, 12px)' }}>{day}</span>
         <div className={`
-            relative w-[40px] h-[40px] flex items-center justify-center rounded-full border border-transparent transition-all duration-200
+            relative flex items-center justify-center rounded-full border border-transparent transition-all duration-200
             ${isSelected ? 'border-[#2F4156] scale-110' : ''}
             ${isMarked ? 'bg-white shadow-sm' : ''}
-        `}>
-            <span className={`text-[16px] font-medium ${isSelected ? 'text-[#2F4156] font-bold' : 'text-[#2F4156]'}`}>{date}</span>
+        `}
+        style={{
+          width: 'clamp(38px, 10vw, 44px)',
+          height: 'clamp(38px, 10vw, 44px)'
+        }}
+        >
+            <span 
+              className={`font-medium ${isSelected ? 'text-[#2F4156] font-bold' : 'text-[#2F4156]'}`}
+              style={{ fontSize: 'clamp(15px, 4vw, 17px)' }}
+            >
+              {date}
+            </span>
             {badgeCount > 0 && (
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-[#2F4156] rounded-full flex items-center justify-center text-white text-[10px] border-2 border-[#CBE4EE]">
+                <div 
+                  className="absolute -top-1 -right-1 bg-[#2F4156] rounded-full flex items-center justify-center text-white border-2 border-[#CBE4EE]"
+                  style={{
+                    width: 'clamp(18px, 5vw, 22px)',
+                    height: 'clamp(18px, 5vw, 22px)',
+                    fontSize: 'clamp(9px, 2.5vw, 11px)'
+                  }}
+                >
                     {badgeCount}
                 </div>
             )}
         </div>
-        <div className={`w-1.5 h-1.5 rounded-full mt-1 transition-all duration-200 ${isMarked ? 'bg-[#2F4156]' : 'bg-transparent'}`}></div>
+        <div 
+          className={`rounded-full mt-1 transition-all duration-200 ${isMarked ? 'bg-[#2F4156]' : 'bg-transparent'}`}
+          style={{
+            width: 'clamp(5px, 1.5vw, 7px)',
+            height: 'clamp(5px, 1.5vw, 7px)'
+          }}
+        />
     </div>
   );
 };
@@ -73,23 +100,60 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, w
     return (
         <div className="mb-4">
             <div className="flex items-baseline mb-2">
-                <span className="text-[#2F4156] text-[16px] font-semibold mr-2">{classData.time}</span>
-                <span className="text-[#9CA3AF] text-[14px] font-normal">{classData.duration}</span>
+                <span 
+                  className="text-[#2F4156] font-semibold mr-2"
+                  style={{ fontSize: 'clamp(14px, 3.5vw, 16px)' }}
+                >
+                  {classData.time}
+                </span>
+                <span 
+                  className="text-[#9CA3AF] font-normal"
+                  style={{ fontSize: 'clamp(12px, 3vw, 14px)' }}
+                >
+                  {classData.duration}
+                </span>
             </div>
             
             <div className="bg-white rounded-[20px] shadow-sm overflow-hidden">
                 <div 
                     onClick={onClick}
-                    className="p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition-transform min-h-[85px]"
+                    className="flex items-center justify-between cursor-pointer active:scale-[0.99] transition-transform"
+                    style={{
+                      padding: 'clamp(12px, 3vw, 16px)',
+                      minHeight: 'clamp(75px, 18vw, 85px)'
+                    }}
                 >
-                    <div className="flex items-center gap-4">
-                        <div className="w-[60px] h-[60px] bg-[#F0F4F8] rounded-full flex items-center justify-center shrink-0">
-                             <img src={PilatesIcon} alt="Pilates" className="w-[44px] h-[44px]" />
+                    <div className="flex items-center gap-3">
+                        <div 
+                          className="bg-[#F0F4F8] rounded-full flex items-center justify-center shrink-0"
+                          style={{
+                            width: 'clamp(50px, 13vw, 60px)',
+                            height: 'clamp(50px, 13vw, 60px)'
+                          }}
+                        >
+                             <img 
+                               src={PilatesIcon} 
+                               alt="Pilates" 
+                               style={{
+                                 width: 'clamp(38px, 10vw, 44px)',
+                                 height: 'clamp(38px, 10vw, 44px)'
+                               }}
+                             />
                         </div>
                         
                         <div className="flex flex-col">
-                            <span className="text-[#2F4156] text-[16px] font-bold leading-tight">{classData.title}</span>
-                            <span className="text-[#9CA3AF] text-[14px] font-normal">{classData.instructor}</span>
+                            <span 
+                              className="text-[#2F4156] font-bold leading-tight"
+                              style={{ fontSize: 'clamp(14px, 3.5vw, 16px)' }}
+                            >
+                              {classData.title}
+                            </span>
+                            <span 
+                              className="text-[#9CA3AF] font-normal"
+                              style={{ fontSize: 'clamp(12px, 3vw, 14px)' }}
+                            >
+                              {classData.instructor}
+                            </span>
                         </div>
                     </div>
 
@@ -176,21 +240,36 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, w
                 {/* Expanded Content - Only for non-reserved classes */}
                 {!showReservedUI && !showWaitlistUI && (
                     <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-24' : 'max-h-0'}`}>
-                        <div className="px-4 pb-6 pt-4 bg-[#FAFAFA] shadow-[inset_0px_4px_6px_rgba(0,0,0,0.02)] rounded-[20px]">
+                        <div 
+                          className="bg-[#FAFAFA] shadow-[inset_0px_4px_6px_rgba(0,0,0,0.02)] rounded-[20px]"
+                          style={{
+                            padding: 'clamp(12px, 3vw, 16px) clamp(12px, 3vw, 16px) clamp(20px, 5vw, 24px)'
+                          }}
+                        >
                             {classData.spots === 0 ? (
                                 <Button 
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         onJoinWaitlist(classData);
                                     }}
-                                    className="w-[70%] mx-auto block h-[45px] rounded-full bg-[#2F4156] !text-[#C4E5F2]"
+                                    className="mx-auto block rounded-full bg-[#2F4156] !text-[#C4E5F2] font-medium"
+                                    style={{
+                                      width: 'clamp(240px, 70%, 280px)',
+                                      height: 'clamp(42px, 11vw, 48px)',
+                                      fontSize: 'clamp(13px, 3.2vw, 15px)'
+                                    }}
                                 >
                                     Unirme a lista de espera
                                 </Button>
                             ) : (
                                 <Button 
                                     onClick={onReserve}
-                                    className="w-[70%] mx-auto block h-[45px] rounded-full bg-[#2F4156] !text-[#C4E5F2] text-[14px] font-medium"
+                                    className="mx-auto block rounded-full bg-[#2F4156] !text-[#C4E5F2] font-medium"
+                                    style={{
+                                      width: 'clamp(240px, 70%, 280px)',
+                                      height: 'clamp(42px, 11vw, 48px)',
+                                      fontSize: 'clamp(13px, 3.2vw, 15px)'
+                                    }}
                                 >
                                     Reservar clase
                                 </Button>
@@ -419,16 +498,16 @@ const Reservas = () => {
     <div className={`flex flex-col h-full bg-[#CBE4EE] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       
       {/* Header */}
-      <div className="px-6 pt-2 pb-6 md:pt-8 md:pb-10">
-        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold mb-2">
+      <div className="responsive-container pt-0 pb-1 md:pt-2 md:pb-4" style={{ marginTop: '-4px' }}>
+        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold mb-0">
           Reservar
         </Typography>
 
         {/* Month Navigation */}
-        <div className="flex items-center justify-between mb-2 px-2">
+        <div className="flex items-center justify-between mb-0 px-2">
             <button 
                 onClick={handlePrevWeek}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors touch-button"
             >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4156" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
@@ -441,7 +520,7 @@ const Reservas = () => {
 
             <button 
                 onClick={handleNextWeek}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors touch-button"
             >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4156" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -455,7 +534,14 @@ const Reservas = () => {
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
-            className={`flex gap-2 overflow-x-auto pb-2 scrollbar-hide ${slideDirection === 'right' ? 'animate-slide-in-right' : 'animate-slide-in-left'}`}
+            className={`flex justify-between items-center gap-1 w-full pb-2 ${slideDirection === 'right' ? 'animate-slide-in-right' : 'animate-slide-in-left'}`}
+            style={{
+              maxWidth: '100%',
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none'
+            }}
         >
             {weekDays.map((item) => (
                 <CalendarDay 
@@ -472,7 +558,10 @@ const Reservas = () => {
       </div>
 
       {/* Content Sheet */}
-      <div className="flex-1 bg-[#F5F2EF] rounded-t-[35px] px-6 pt-6 md:pt-8 overflow-y-auto">
+      <div 
+        className="flex-1 bg-[#F5F2EF] rounded-t-[35px] responsive-container overflow-y-auto smooth-scroll"
+        style={{ paddingTop: 'clamp(12px, 3vw, 24px)' }}
+      >
         
         {/* Location Badge */}
         <div className="mb-4">
@@ -569,22 +658,33 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [],
             fullWidth={true}
             noPadding={true}
         >
-            <div className="relative w-full bg-white rounded-t-[30px] p-6 pb-20">
-                <button 
-                    onClick={onClose}
-                    className="absolute top-6 right-6 p-2 text-gray-800 z-10"
+            <div 
+              className="relative w-full bg-white rounded-t-[30px]"
+              style={{
+                padding: 'clamp(20px, 5vw, 24px)',
+                paddingBottom: 'clamp(60px, 15vw, 75px)',
+                minHeight: 'clamp(400px, 54vh, 470px)'
+              }}
+            >
+                <h3 
+                  className="text-[#2F4156] font-bold text-center font-['Roboto']"
+                  style={{
+                    fontSize: 'clamp(18px, 4.5vw, 20px)',
+                    marginTop: 'clamp(40px, 10vw, 48px)',
+                    marginBottom: 'clamp(24px, 6vw, 32px)'
+                  }}
                 >
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-
-                <h3 className="text-[#2F4156] text-[20px] font-bold text-center mt-12 mb-8 font-['Roboto']">
                     Selecciona tu espacio
                 </h3>
 
-                <div className="grid grid-cols-5 gap-3 mb-8 px-6">
+                <div 
+                  className="grid grid-cols-5"
+                  style={{
+                    gap: 'clamp(10px, 2.5vw, 12px)',
+                    padding: '0 clamp(16px, 4vw, 20px)',
+                    marginBottom: 'clamp(24px, 6vw, 32px)'
+                  }}
+                >
                     {spaces.map((space) => {
                         const isAvailable = availableSpaces.includes(space);
                         const isSelected = selectedSpace === space;
@@ -595,7 +695,7 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [],
                                 onClick={() => handleSpaceClick(space)}
                                 disabled={!isAvailable}
                                 className={`
-                                    h-14 rounded-[12px] flex items-center justify-center text-[18px] font-medium transition-all
+                                    rounded-[12px] flex items-center justify-center font-medium transition-all
                                     ${isSelected 
                                         ? 'bg-[#CBE4EE] text-[#2F4156] border-2 border-[#477C91]' 
                                         : isAvailable
@@ -603,6 +703,10 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [],
                                             : 'bg-gray-100 text-gray-400 border-2 border-transparent cursor-not-allowed'
                                     }
                                 `}
+                                style={{
+                                  height: 'clamp(50px, 13vw, 56px)',
+                                  fontSize: 'clamp(16px, 4vw, 18px)'
+                                }}
                             >
                                 {space}
                             </button>
@@ -613,11 +717,26 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [],
                 <Button 
                     onClick={handleConfirm}
                     disabled={!selectedSpace || isProcessing}
-                    className="w-[80%] mx-auto block h-[50px] rounded-full bg-[#2F4156] !text-[#C4E5F2] font-medium text-[16px] mt-16 flex items-center justify-center gap-2"
+                    className="mx-auto block rounded-full bg-[#2F4156] !text-[#C4E5F2] font-medium flex items-center justify-center gap-2"
+                    style={{
+                      width: 'clamp(280px, 80%, 320px)',
+                      height: 'clamp(48px, 12vw, 52px)',
+                      fontSize: 'clamp(15px, 3.5vw, 16px)',
+                      marginTop: 'clamp(64px, 16vw, 80px)'
+                    }}
                 >
                     {isProcessing ? (
                         <>
-                            <svg className="animate-spin h-5 w-5 text-[#C4E5F2]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <svg 
+                              className="animate-spin text-[#C4E5F2]" 
+                              xmlns="http://www.w3.org/2000/svg" 
+                              fill="none" 
+                              viewBox="0 0 24 24"
+                              style={{
+                                width: 'clamp(18px, 4.5vw, 20px)',
+                                height: 'clamp(18px, 4.5vw, 20px)'
+                              }}
+                            >
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>

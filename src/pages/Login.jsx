@@ -43,9 +43,26 @@ const Login = () => {
           navigate('/');
       } catch (error) {
           console.error("Error during Google login:", error);
-          if (error.code !== 'auth/popup-closed-by-user') {
-            alert(`Error de autenticación: ${error.code}\n${error.message}`);
+          
+          // Don't show alert if user just closed the popup
+          if (error.code === 'auth/popup-closed-by-user') {
+              return;
           }
+          
+          // Specific error messages
+          let errorMessage = 'Error al iniciar sesión con Google';
+          
+          if (error.code === 'auth/unauthorized-domain') {
+              errorMessage = `⚠️ Dominio no autorizado\n\nPara usar Google Login en localhost:\n\n1. Ve a Firebase Console\n2. Authentication → Sign-in method\n3. Agrega "localhost" a los dominios autorizados\n\nAlternativamente, usa "Continuar como invitado"`;
+          } else if (error.code === 'auth/popup-blocked') {
+              errorMessage = 'El navegador bloqueó la ventana emergente. Por favor, permite ventanas emergentes para este sitio.';
+          } else if (error.code === 'auth/cancelled-popup-request') {
+              errorMessage = 'Se canceló la solicitud de inicio de sesión.';
+          } else {
+              errorMessage = `Error de autenticación: ${error.code}\n${error.message}`;
+          }
+          
+          alert(errorMessage);
       }
   };
 

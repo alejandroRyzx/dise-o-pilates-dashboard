@@ -99,9 +99,27 @@ const Modal = ({ isOpen, onClose, children, position = 'center', fullWidth = fal
          {/* Close Button (Desktop/Web only) */}
          <button 
             onClick={onClose}
-            className={`hidden sm:block absolute ${noPadding ? 'top-6 right-6' : 'top-4 right-4'} p-2 text-gray-500 hover:text-gray-700 z-10`}
+            className={`hidden sm:block absolute text-gray-500 hover:text-gray-700 z-10 transition-transform active:scale-95`}
+            style={{
+              top: noPadding ? 'clamp(20px, 5vw, 28px)' : 'clamp(12px, 3vw, 16px)',
+              right: noPadding ? 'clamp(20px, 5vw, 28px)' : 'clamp(12px, 3vw, 16px)',
+              padding: 'clamp(6px, 1.5vw, 10px)'
+            }}
          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg 
+              width="32" 
+              height="32" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+              style={{
+                width: 'clamp(28px, 7vw, 36px)',
+                height: 'clamp(28px, 7vw, 36px)'
+              }}
+            >
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>

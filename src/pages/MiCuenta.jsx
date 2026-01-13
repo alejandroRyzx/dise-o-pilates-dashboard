@@ -116,17 +116,17 @@ const MiCuenta = () => {
   }, []);
 
   return (
-    <div className={`h-full bg-[#CBE4EE] overflow-y-auto transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+    <div className={`h-full bg-[#CBE4EE] overflow-y-auto smooth-scroll transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       
       {/* Header */}
-      <div className="px-6 pt-2 pb-8 md:pt-12 md:pb-12">
-        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold">
+      <div className="responsive-container pt-0 pb-4 md:pt-6 md:pb-8" style={{ marginTop: '-4px' }}>
+        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold mb-0">
           Mi cuenta
         </Typography>
       </div>
 
       {/* Content Sheet */}
-      <div className="bg-[#F5F2EF] rounded-t-[35px] px-6 relative min-h-[calc(100%-80px)]">
+      <div className="bg-[#F5F2EF] rounded-t-[35px] responsive-container relative min-h-[calc(100%-80px)]">
         
         {/* Profile Image (Overlapping) */}
         <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
@@ -139,7 +139,7 @@ const MiCuenta = () => {
                     />
                 </div>
                 {/* Camera Icon */}
-                <button className="absolute bottom-0 right-0 w-8 h-8 bg-[#4CAF50] rounded-full flex items-center justify-center shadow-md hover:bg-[#45a049] transition-colors">
+                <button className="absolute bottom-0 right-0 w-8 h-8 bg-[#4CAF50] rounded-full flex items-center justify-center shadow-md hover:bg-[#45a049] transition-colors touch-button">
                     <CameraIcon />
                 </button>
             </div>

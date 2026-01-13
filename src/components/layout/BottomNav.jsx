@@ -61,28 +61,60 @@ const BottomNav = ({ onQrClick }) => {
   };
 
   return (
-    <nav className="min-h-[65px] pb-[env(safe-area-inset-bottom)] bg-[#477C91] border-t border-[#477C91] w-full z-30 shadow-[0_-5px_20px_rgba(0,0,0,0.03)] box-content shrink-0">
+    <nav 
+      className="pb-[env(safe-area-inset-bottom)] bg-[#477C91] border-t border-[#477C91] w-full z-30 shadow-[0_-5px_20px_rgba(0,0,0,0.03)] box-content shrink-0"
+      style={{ minHeight: 'clamp(60px, 15vw, 65px)' }}
+    >
       
-      {/* Auto Layout Container - Constrained Width matching design (375px) */}
-      <div className="flex items-end justify-between px-2 max-w-[375px] mx-auto h-full relative">
+      {/* Auto Layout Container - Responsive Width */}
+      <div 
+        className="flex items-end justify-between max-w-[428px] mx-auto h-full relative"
+        style={{ padding: '0 clamp(12px, 3vw, 16px)' }}
+      >
         
-        <div className="flex gap-[25px]">
+        <div 
+          className="flex"
+          style={{ 
+            gap: 'clamp(28px, 7vw, 35px)',
+            paddingLeft: 'clamp(12px, 3vw, 16px)'
+          }}
+        >
             <NavItem path="/" label="Inicio" iconSrc={HomeIcon} animationData={HomeAnimation} isActive={isActive('/')} />
             <NavItem path="/reservas" label="Reservar" iconSrc={ReservaIcon} isActive={isActive('/reservas')} />
         </div>
 
-        {/* Center QR Button Container - Absolute or effectively centered by flex distribution */}
-        <div className="relative -top-6 flex flex-col justify-end items-center pointer-events-none w-16 bg-transparent">
+        {/* Center QR Button Container */}
+        <div 
+          className="relative flex flex-col justify-end items-center pointer-events-none bg-transparent"
+          style={{
+            top: 'clamp(-20px, -5vw, -24px)',
+            width: 'clamp(56px, 14vw, 64px)'
+          }}
+        >
             <button 
                 onClick={onQrClick}
-                className="w-16 h-16 bg-[#2F4156] rounded-full flex items-center justify-center text-white shadow-lg transform transition-transform active:scale-95 pointer-events-auto"
+                className="bg-[#2F4156] rounded-full flex items-center justify-center text-white shadow-lg transform transition-transform active:scale-95 pointer-events-auto"
+                style={{
+                  width: 'clamp(56px, 14vw, 64px)',
+                  height: 'clamp(56px, 14vw, 64px)'
+                }}
                 aria-label="Abrir QR"
             >
-                <img src={QrIcon} alt="QR" className="w-8 h-8" /> 
+                <img 
+                  src={QrIcon} 
+                  alt="QR" 
+                  style={{
+                    width: 'clamp(28px, 7vw, 32px)',
+                    height: 'clamp(28px, 7vw, 32px)'
+                  }}
+                /> 
             </button>
         </div>
 
-        <div className="flex gap-[18px]">
+        <div 
+          className="flex"
+          style={{ gap: 'clamp(12px, 3vw, 16px)' }}
+        >
             <NavItem path="/paquetes" label="Paquetes" iconSrc={PaquetesIcon} isActive={isActive('/paquetes')} />
             <NavItem path="/mi-cuenta" label="Mi Cuenta" iconSrc={UsuarioIcon} isActive={isActive('/mi-cuenta')} />
         </div>

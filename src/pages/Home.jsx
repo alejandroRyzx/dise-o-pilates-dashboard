@@ -68,9 +68,16 @@ const Home = () => {
     const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
     if (!isAuthenticated) {
         navigate('/login');
-    } else {
-        navigate(destination);
+        return;
     }
+    
+    // Si intenta reservar sin paquetes, mostrar alerta
+    if (destination === '/reservas' && !hasPackages) {
+        alert('⚠️ Necesitas comprar un paquete antes de reservar una clase.\n\nPor favor, compra un paquete primero.');
+        return;
+    }
+    
+    navigate(destination);
   };
 
   return (
@@ -83,15 +90,19 @@ const Home = () => {
       animateOpacity={true}
       scale={0.95}
       threshold={0.2}
-      className="flex flex-col h-full px-6 pt-1 pb-24 overflow-y-auto"
+      className="flex flex-col h-full responsive-container pt-1 pb-24 overflow-y-auto smooth-scroll"
       style={{ backgroundColor: '#F5F2EF' }}
     >
       {/* Logo Section */}
-      <div className="flex justify-center mb-1">
+      <div className="flex justify-center w-full" style={{ marginBottom: 'clamp(40px, 10vw, 60px)' }}>
         <img 
             src={LogoPilates} 
             alt="Wave Pilates Logo" 
-            style={{ width: '320px', height: '230px' }}
+            style={{ 
+              width: 'min(320px, 85vw)', 
+              height: 'auto',
+              maxHeight: '230px'
+            }}
             className="object-contain block"
             loading="eager"
             decoding="sync"
@@ -156,12 +167,20 @@ const Home = () => {
             </Typography>
             <Button 
               onClick={() => handleCtaClick('/reservas')}
-              className={`w-auto px-16 h-[45px] rounded-full flex items-center justify-center font-medium text-[14px] transition-colors ${
-                'bg-[#2F4156] !text-[#C4E5F2] hover:bg-[#C4E5F2] hover:!text-[#2F4156]'
+              disabled={!hasPackages}
+              className={`w-auto px-16 h-[45px] rounded-full flex items-center justify-center font-medium text-[14px] transition-all ${
+                hasPackages
+                  ? 'bg-[#2F4156] !text-[#C4E5F2] hover:bg-[#C4E5F2] hover:!text-[#2F4156] cursor-pointer'
+                  : 'bg-gray-300 !text-gray-500 cursor-not-allowed opacity-60'
               }`}
             >
               Reserva clase
             </Button>
+            {!hasPackages && (
+              <p className="text-gray-500 text-[12px] mt-3 text-center max-w-[280px]">
+                Necesitas comprar un paquete antes de reservar una clase
+              </p>
+            )}
           </div>
         )}
       </Card>
