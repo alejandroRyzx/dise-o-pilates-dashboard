@@ -194,7 +194,7 @@ const Checkout = () => {
   const handlePaymentComplete = () => {
     // Simulate redirection to payment gateway
     setTimeout(() => {
-        navigate('/pasarela-pago'); 
+        navigate('/pasarela-pago', { state: { packageData } }); 
     }, 300);
   };
 

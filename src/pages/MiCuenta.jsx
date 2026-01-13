@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import Typography from '../components/ui/Typography';
 import StaggeredList from '../components/animatedComponents/StaggeredList';
+import InformacionPersonalIcon from '../assets/icons/informacionpersonal.svg';
+import ReservasActivasIcon from '../assets/icons/reserva_activas.svg';
+import PaquetesActivosIcon from '../assets/icons/paquetes_activos.svg';
+import MisComprasIcon from '../assets/icons/mis_compras.svg';
+import AyudaIcon from '../assets/icons/ayuda.svg';
 
 // SVG Icons
 const EnvelopeIcon = () => (
@@ -67,15 +72,33 @@ const ChevronRight = () => (
     </svg>
 );
 
+const UserIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+    </svg>
+);
 
-const MenuRow = ({ icon: Icon, label, onClick }) => (
+const CameraIcon = () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+        <circle cx="12" cy="13" r="3" />
+    </svg>
+);
+
+
+const MenuRow = ({ icon, label, onClick, iconSize = 20 }) => (
     <div 
         onClick={onClick}
-        className="flex items-center justify-between py-4 border-b border-gray-100 cursor-pointer hover:bg-black/5 transition-colors px-2"
+        className="flex items-center justify-between py-4 border-b border-gray-400 cursor-pointer hover:bg-black/5 transition-colors px-2"
     >
         <div className="flex items-center gap-3">
-            <div className="text-[#2F4156]">
-                <Icon />
+            <div className="text-[#2F4156] flex items-center justify-center" style={{ width: `${iconSize}px`, height: `${iconSize}px` }}>
+                {typeof icon === 'string' ? (
+                    <img src={icon} alt="" style={{ width: `${iconSize}px`, height: `${iconSize}px` }} />
+                ) : (
+                    React.createElement(icon)
+                )}
             </div>
             <span className="text-[#2F4156] text-[14px] font-normal">{label}</span>
         </div>
@@ -107,12 +130,18 @@ const MiCuenta = () => {
         
         {/* Profile Image (Overlapping) */}
         <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
-            <div className="w-24 h-24 rounded-full border-[6px] border-[#F5F2EF] overflow-hidden shadow-sm bg-gray-200">
-                <img 
-                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&h=200" 
-                    alt="Profile" 
-                    className="w-full h-full object-cover"
-                />
+            <div className="relative">
+                <div className="w-24 h-24 rounded-full border-[6px] border-[#F5F2EF] overflow-hidden shadow-sm bg-gray-200">
+                    <img 
+                        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&h=200" 
+                        alt="Profile" 
+                        className="w-full h-full object-cover"
+                    />
+                </div>
+                {/* Camera Icon */}
+                <button className="absolute bottom-0 right-0 w-8 h-8 bg-[#4CAF50] rounded-full flex items-center justify-center shadow-md hover:bg-[#45a049] transition-colors">
+                    <CameraIcon />
+                </button>
             </div>
         </div>
 
@@ -130,17 +159,17 @@ const MiCuenta = () => {
 
             {/* Stats Card */}
             <div className="bg-[#CBE4EE] rounded-[20px] p-4 flex justify-between mb-6 shadow-sm">
-                <div className="flex-1 flex flex-col items-center border-r border-[#A5C3D3]/50">
+                <div className="flex-1 flex flex-col items-center border-r border-[#2F4156]/30">
                     <span className="text-[#2F4156] text-[20px] font-bold">1</span>
-                    <span className="text-[#2F4156] text-[10px] font-medium text-center leading-tight">Paquetes<br/>activos</span>
+                    <span className="text-[#2F4156] text-[12px] font-medium text-center leading-tight">Paquetes<br/>activos</span>
                 </div>
-                <div className="flex-1 flex flex-col items-center border-r border-[#A5C3D3]/50">
+                <div className="flex-1 flex flex-col items-center border-r border-[#2F4156]/30">
                     <span className="text-[#2F4156] text-[20px] font-bold">5</span>
-                    <span className="text-[#2F4156] text-[10px] font-medium text-center leading-tight">Clases<br/>disponibles</span>
+                    <span className="text-[#2F4156] text-[12px] font-medium text-center leading-tight">Reservas<br/>disponibles</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center">
                     <span className="text-[#2F4156] text-[20px] font-bold">24</span>
-                    <span className="text-[#2F4156] text-[10px] font-medium text-center leading-tight">Clases<br/>recibidas</span>
+                    <span className="text-[#2F4156] text-[12px] font-medium text-center leading-tight">Puntos<br/>acumulados</span>
                 </div>
             </div>
 
@@ -153,11 +182,12 @@ const MiCuenta = () => {
             </button>
 
             {/* Menu Options */}
-            <div className="bg-transparent mb-8">
-                <MenuRow icon={CalendarIcon} label="Reservas activas" />
-                <MenuRow icon={FolderIcon} label="Paquetes activos" />
-                <MenuRow icon={CardIcon} label="Mis compras" />
-                <MenuRow icon={HelpIcon} label="Ayuda" />
+            <div className="bg-transparent mb-8 border-t border-gray-400">
+                <MenuRow icon={InformacionPersonalIcon} label="Información personal" />
+                <MenuRow icon={ReservasActivasIcon} label="Reservas activas" />
+                <MenuRow icon={PaquetesActivosIcon} label="Paquetes activos" />
+                <MenuRow icon={MisComprasIcon} label="Mis compras" iconSize={24} />
+                <MenuRow icon={AyudaIcon} label="Ayuda" iconSize={24} />
             </div>
 
             {/* Logout Button */}

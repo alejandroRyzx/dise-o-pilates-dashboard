@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Typography from '../components/ui/Typography';
 import Button from '../components/ui/Button';
+import Modal from '../components/ui/Modal';
 import StaggeredList from '../components/animatedComponents/StaggeredList';
 import PilatesIcon from '../assets/icons/pilates_2320695 1.svg';
 
@@ -40,7 +41,7 @@ const HourglassIcon = ({ className }) => (
     />
 );
 
-const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, cancellationDeadline, onClick, onReserve, onJoinWaitlist, onCancel }) => {
+const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, waitlistPosition, cancellationDeadline, onClick, onReserve, onJoinWaitlist, onCancel }) => {
     const [timeRemaining, setTimeRemaining] = useState('');
 
     useEffect(() => {
@@ -72,7 +73,7 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
     return (
         <div className="mb-4">
             <div className="flex items-baseline mb-2">
-                <span className="text-[#2F4156] text-[16px] font-bold mr-2">{classData.time}</span>
+                <span className="text-[#2F4156] text-[16px] font-semibold mr-2">{classData.time}</span>
                 <span className="text-[#9CA3AF] text-[14px] font-normal">{classData.duration}</span>
             </div>
             
@@ -93,19 +94,20 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
                     </div>
 
                     <div className="flex items-center">
-                        <div className="w-[1px] h-8 bg-gray-100 mx-4"></div>
+                        {showReservedUI && (
+                             <div className="w-6 h-6 rounded-full bg-[#69D596] flex items-center justify-center shrink-0 mr-0 self-start mt-1">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        )}
+
+                        <div className={`w-[1px] h-14 bg-gray-300 ${showReservedUI ? 'ml-3 mr-4' : 'mx-4'}`}></div>
                         
                         {showReservedUI ? (
-                            <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center shrink-0">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                </div>
-                                <div className="flex flex-col items-center">
-                                    <span className="text-[#2F4156] text-[20px] font-bold leading-none">{classData.spots}</span>
-                                    <span className="text-[#9CA3AF] text-[12px] font-normal leading-tight text-center w-20">Espacios disponibles</span>
-                                </div>
+                            <div className="flex flex-col items-center">
+                                <span className="text-[#477C91] text-[20px] font-bold leading-none">{classData.spots}</span>
+                                <span className="text-[#9CA3AF] text-[12px] font-normal leading-tight text-center w-20">Espacios disponibles</span>
                             </div>
                         ) : showWaitlistUI ? (
                             <div className="flex items-center gap-2">
@@ -119,7 +121,7 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
                         ) : (
                             <div className="flex items-center gap-4">
                                 <div className="flex flex-col items-center mr-2">
-                                    <span className={`${classData.spots === 0 ? 'text-[#9CA3AF]' : 'text-[#2F4156]'} text-[20px] font-bold leading-none`}>{classData.spots}</span>
+                                    <span className={`${classData.spots === 0 ? 'text-[#9CA3AF]' : 'text-[#477C91]'} text-[20px] font-bold leading-none`}>{classData.spots}</span>
                                     <span className="text-[#9CA3AF] text-[12px] font-normal leading-tight text-center w-20">Espacios disponibles</span>
                                 </div>
                             </div>
@@ -144,9 +146,9 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
                 <div className={`overflow-hidden transition-all duration-300 ${(showReservedUI || showWaitlistUI) && isOpen ? 'max-h-48' : 'max-h-0'}`}>
                     {(showReservedUI || showWaitlistUI) && (
                         <div className="px-4 pb-4 bg-gray-50">
-                            <div className="text-center mb-3">
+                            <div className="text-center mb-3 mt-4">
                                 {showWaitlistUI ? (
-                                    <span className="text-[#E5B45E] text-[14px] font-bold tracking-wide">ESTÁS EN LISTA DE ESPERA</span>
+                                    <span className="text-[#2F4156] text-[13px] font-normal tracking-wide">Eres número <span className="font-semibold">{waitlistPosition}</span> en la lista de espera</span>
                                 ) : (
                                     <span className="text-[#2F4156] text-[14px] font-bold">ESPACIO RESERVADO: {reservedSpace}</span>
                                 )}
@@ -163,9 +165,9 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
                                     e.stopPropagation();
                                     onCancel(classData.id);
                                 }}
-                                className="w-full h-[45px] rounded-full bg-[#FF6B6B] hover:bg-[#FF5252] text-white font-medium transition-colors"
+                                className="w-[70%] mx-auto block h-[45px] rounded-full bg-[#FF6584] hover:bg-[#FF4069] text-white font-medium transition-colors"
                             >
-                                {showWaitlistUI ? 'Salir de lista de espera' : 'Cancelar reserva'}
+                                {showWaitlistUI ? 'Cancelar lista de espera' : 'Cancelar reserva'}
                             </button>
                         </div>
                     )}
@@ -174,21 +176,21 @@ const ClassCard = ({ classData, isOpen, isReserved, isWaitlist, reservedSpace, c
                 {/* Expanded Content - Only for non-reserved classes */}
                 {!showReservedUI && !showWaitlistUI && (
                     <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-24' : 'max-h-0'}`}>
-                        <div className="px-4 pb-4">
+                        <div className="px-4 pb-6 pt-4 bg-[#FAFAFA] shadow-[inset_0px_4px_6px_rgba(0,0,0,0.02)] rounded-[20px]">
                             {classData.spots === 0 ? (
                                 <Button 
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         onJoinWaitlist(classData);
                                     }}
-                                    className="w-full h-[45px] rounded-full bg-[#2F4156] text-white"
+                                    className="w-[70%] mx-auto block h-[45px] rounded-full bg-[#2F4156] !text-[#C4E5F2]"
                                 >
                                     Unirme a lista de espera
                                 </Button>
                             ) : (
                                 <Button 
                                     onClick={onReserve}
-                                    className="w-full h-[45px] rounded-full"
+                                    className="w-[70%] mx-auto block h-[45px] rounded-full bg-[#2F4156] !text-[#C4E5F2] text-[14px] font-medium"
                                 >
                                     Reservar clase
                                 </Button>
@@ -226,14 +228,46 @@ const Reservas = () => {
     }
   }, []);
 
+  const [startDay, setStartDay] = useState(12);
+  const [slideDirection, setSlideDirection] = useState('right');
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const [isProcessingReservation, setIsProcessingReservation] = useState(false);
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    if (isLeftSwipe) {
+      handleNextWeek();
+    }
+    if (isRightSwipe) {
+      handlePrevWeek();
+    }
+  };
+
   const weekDays = Array.from({ length: 7 }, (_, i) => {
-      const date = 12 + i;
+      const date = startDay + i;
       const dayNames = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'];
       const dayIndex = i % 7;
       
       let badge = 0;
       if (date === 16) badge = 6;
       else if (date === 13) badge = 3;
+      else if (date === 17) badge = 8;
+      else if (date === 18) badge = 4;
       
       return {
           day: dayNames[dayIndex],
@@ -242,6 +276,16 @@ const Reservas = () => {
           isMarked: badge > 0
       };
   });
+
+  const handlePrevWeek = () => {
+      setSlideDirection('left');
+      setStartDay(prev => prev - 7);
+  };
+
+  const handleNextWeek = () => {
+      setSlideDirection('right');
+      setStartDay(prev => prev + 7);
+  };
 
   // Clases con espacios disponibles específicos
   const classes = [
@@ -288,19 +332,30 @@ const Reservas = () => {
   };
 
   const handleReserveClick = (classData) => {
+      const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+      if (!isAuthenticated) {
+          navigate('/login');
+          return;
+      }
       setSelectedClassForReservation(classData);
       setShowSpaceModal(true);
       setExpandedClass(null);
   };
 
   const handleJoinWaitlist = (classData) => {
+      const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+      if (!isAuthenticated) {
+          navigate('/login');
+          return;
+      }
       // Agregar directamente a lista de espera
       const newReservations = {
           ...reservations,
           [classData.id]: {
               space: null, // No space assigned
               status: 'waitlist', // Marker for waitlist
-              cancellationDeadline: null // No deadline usually for waitlist or diff logic
+              cancellationDeadline: null, // No deadline usually for waitlist or diff logic
+              waitlistPosition: Math.floor(Math.random() * 2) + 2 // Simulated position 2 or 3
           }
       };
       setReservations(newReservations);
@@ -310,29 +365,36 @@ const Reservas = () => {
   };
 
   const handleSpaceConfirm = (space) => {
-      setShowSpaceModal(false);
+      setIsProcessingReservation(true);
       
-      const now = new Date();
-      const deadline = new Date(now.getTime() + (4 * 60 * 60 * 1000) + (55 * 60 * 1000));
-      
-      const newReservations = {
-          ...reservations,
-          [selectedClassForReservation.id]: {
-              space: space,
-              status: 'confirmed',
-              cancellationDeadline: deadline.toISOString()
-          }
-      };
-      
-      setReservations(newReservations);
-      localStorage.setItem('reservations', JSON.stringify(newReservations));
-      
-      navigate('/reserva-confirmada', { 
-          state: { 
-              classData: selectedClassForReservation,
-              space: space
-          } 
-      });
+      // Simulate network request
+      setTimeout(() => {
+          setShowSpaceModal(false);
+          
+          const now = new Date();
+          const deadline = new Date(now.getTime() + (4 * 60 * 60 * 1000) + (55 * 60 * 1000));
+          
+          const newReservations = {
+              ...reservations,
+              [selectedClassForReservation.id]: {
+                  space: space,
+                  status: 'confirmed',
+                  cancellationDeadline: deadline.toISOString()
+              }
+          };
+          
+          setReservations(newReservations);
+          localStorage.setItem('reservations', JSON.stringify(newReservations));
+          
+          setIsProcessingReservation(false);
+          
+          navigate('/reserva-confirmada', { 
+              state: { 
+                  classData: selectedClassForReservation,
+                  space: space
+              } 
+          });
+      }, 2000);
   };
 
   const handleCancelReservation = (classId) => {
@@ -358,12 +420,43 @@ const Reservas = () => {
       
       {/* Header */}
       <div className="px-6 pt-2 pb-6 md:pt-8 md:pb-10">
-        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold mb-6">
+        <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold mb-2">
           Reservar
         </Typography>
 
+        {/* Month Navigation */}
+        <div className="flex items-center justify-between mb-2 px-2">
+            <button 
+                onClick={handlePrevWeek}
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4156" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            
+            <span className="text-[#2F4156] text-[16px] font-semibold uppercase tracking-wide">
+                Enero
+            </span>
+
+            <button 
+                onClick={handleNextWeek}
+                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4156" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
         {/* Calendar */}
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <div 
+            key={startDay}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            className={`flex gap-2 overflow-x-auto pb-2 scrollbar-hide ${slideDirection === 'right' ? 'animate-slide-in-right' : 'animate-slide-in-left'}`}
+        >
             {weekDays.map((item) => (
                 <CalendarDay 
                     key={item.date}
@@ -380,6 +473,14 @@ const Reservas = () => {
 
       {/* Content Sheet */}
       <div className="flex-1 bg-[#F5F2EF] rounded-t-[35px] px-6 pt-6 md:pt-8 overflow-y-auto">
+        
+        {/* Location Badge */}
+        <div className="mb-4">
+            <span className="inline-block bg-[#2F4156] text-white text-[12px] font-medium px-4 py-1.5 rounded-full shadow-sm">
+                Surf City
+            </span>
+        </div>
+
         <StaggeredList className="pb-24" delay={0.1}>
           {classes.map((classData) => {
             const reservation = reservations[classData.id];
@@ -391,6 +492,7 @@ const Reservas = () => {
                 isReserved={!!reservation}
                 isWaitlist={reservation?.status === 'waitlist'}
                 reservedSpace={reservation?.space}
+                waitlistPosition={reservation?.waitlistPosition}
                 cancellationDeadline={reservation?.cancellationDeadline}
                 onClick={() => handleClassClick(classData.id)}
                 onReserve={() => handleReserveClick(classData)}
@@ -408,6 +510,7 @@ const Reservas = () => {
         onClose={() => setShowSpaceModal(false)}
         onConfirm={handleSpaceConfirm}
         availableSpaces={selectedClassForReservation?.availableSpaces || []}
+        isProcessing={isProcessingReservation}
       />
 
       {/* Cancellation Modal */}
@@ -429,7 +532,7 @@ const Reservas = () => {
 };
 
 // Modal de selección de espacio
-const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [] }) => {
+const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [], isProcessing = false }) => {
     const [selectedSpace, setSelectedSpace] = useState(null);
 
     useEffect(() => {
@@ -439,7 +542,7 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [] 
         }
     }, [isOpen]);
 
-    if (!isOpen) return null;
+
 
     const totalSpaces = 10;
     const spaces = Array.from({ length: totalSpaces }, (_, i) => i + 1);
@@ -459,29 +562,29 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [] 
     };
 
     return (
-        <div 
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-6 animate-fadeIn"
-            onClick={onClose}
+        <Modal 
+            isOpen={isOpen} 
+            onClose={onClose}
+            position="bottom"
+            fullWidth={true}
+            noPadding={true}
         >
-            <div 
-                className="bg-white rounded-[25px] p-6 max-w-sm w-full relative animate-scaleIn"
-                onClick={(e) => e.stopPropagation()}
-            >
+            <div className="relative w-full bg-white rounded-t-[30px] p-6 pb-20">
                 <button 
                     onClick={onClose}
-                    className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+                    className="absolute top-6 right-6 p-2 text-gray-800 z-10"
                 >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4156" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
 
-                <h3 className="text-[#2F4156] text-[18px] font-bold text-center mb-6">
+                <h3 className="text-[#2F4156] text-[20px] font-bold text-center mt-12 mb-8 font-['Roboto']">
                     Selecciona tu espacio
                 </h3>
 
-                <div className="grid grid-cols-5 gap-3 mb-6">
+                <div className="grid grid-cols-5 gap-3 mb-8 px-6">
                     {spaces.map((space) => {
                         const isAvailable = availableSpaces.includes(space);
                         const isSelected = selectedSpace === space;
@@ -492,12 +595,12 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [] 
                                 onClick={() => handleSpaceClick(space)}
                                 disabled={!isAvailable}
                                 className={`
-                                    h-12 rounded-lg flex items-center justify-center text-[16px] font-medium transition-all
+                                    h-14 rounded-[12px] flex items-center justify-center text-[18px] font-medium transition-all
                                     ${isSelected 
-                                        ? 'bg-[#CBE4EE] text-[#2F4156] border-2 border-[#2F4156]' 
+                                        ? 'bg-[#CBE4EE] text-[#2F4156] border-2 border-[#477C91]' 
                                         : isAvailable
-                                            ? 'bg-gray-100 text-[#2F4156] border-2 border-transparent hover:bg-gray-200 cursor-pointer'
-                                            : 'bg-gray-300 text-gray-500 border-2 border-transparent cursor-not-allowed opacity-50'
+                                            ? 'bg-[#F3F4F6] text-[#2F4156] border-2 border-transparent hover:bg-gray-200 cursor-pointer'
+                                            : 'bg-gray-100 text-gray-400 border-2 border-transparent cursor-not-allowed'
                                     }
                                 `}
                             >
@@ -509,13 +612,23 @@ const SpaceSelectionModal = ({ isOpen, onClose, onConfirm, availableSpaces = [] 
 
                 <Button 
                     onClick={handleConfirm}
-                    disabled={!selectedSpace}
-                    className="w-full h-[50px] rounded-full"
+                    disabled={!selectedSpace || isProcessing}
+                    className="w-[80%] mx-auto block h-[50px] rounded-full bg-[#2F4156] !text-[#C4E5F2] font-medium text-[16px] mt-16 flex items-center justify-center gap-2"
                 >
-                    Confirmar selección
+                    {isProcessing ? (
+                        <>
+                            <svg className="animate-spin h-5 w-5 text-[#C4E5F2]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span>Confirmando...</span>
+                        </>
+                    ) : (
+                        "Confirmar selección"
+                    )}
                 </Button>
             </div>
-        </div>
+        </Modal>
     );
 };
 
@@ -571,7 +684,7 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, className, isWaitlist }
 
                 <Button 
                     onClick={onConfirm}
-                    className="w-full h-[50px] rounded-full bg-[#2F4156] hover:bg-[#1F2D3D] text-white mb-3"
+                    className="w-full h-[50px] rounded-full bg-[#2F4156] hover:bg-[#1F2D3D] !text-[#C4E5F2] mb-3"
                 >
                     {confirmText}
                 </Button>
@@ -588,32 +701,56 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, className, isWaitlist }
 };
 
 // Modal de éxito lista de espera
+// Modal de éxito lista de espera
 const WaitlistSuccessModal = ({ isOpen, onClose }) => {
-    if (!isOpen) return null;
+    const [isVisible, setIsVisible] = useState(false);
+    const [shouldRender, setShouldRender] = useState(false);
+
+    useEffect(() => {
+        if (isOpen) {
+            setShouldRender(true);
+            // Pequeño delay para permitir que el navegador renderice antes de aplicar la clase de transición
+            requestAnimationFrame(() => {
+                setIsVisible(true);
+            });
+        } else {
+            setIsVisible(false);
+            const timer = setTimeout(() => {
+                setShouldRender(false);
+            }, 300); // 300ms matches duration-300
+            return () => clearTimeout(timer);
+        }
+    }, [isOpen]);
+
+    if (!shouldRender) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/50 animate-fadeIn">
-            <div className="bg-white rounded-[25px] p-8 max-w-sm w-full relative animate-scaleIn flex flex-col items-center text-center">
-                {/* Confetti Background would go here if using CSS confetti, but we use Lottie Icon */}
+        <div className={`fixed inset-0 z-50 flex items-center justify-center p-6 transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+            <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+            
+            <div className={`
+                bg-white rounded-[25px] p-8 max-w-sm w-full relative flex flex-col items-center text-center z-10
+                transition-all duration-300 transform 
+                ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}
+            `}>
                 
                 <div className="w-24 h-24 mb-4 relative">
-                    {/* Background confetti effect can be part of Lottie or CSS */}
                     <div className="absolute inset-0 flex items-center justify-center">
                         <Lottie animationData={checkAnimation} loop={false} />
                     </div>
                 </div>
 
-                <h3 className="text-[#2F4156] text-[20px] font-bold mb-4 leading-tight">
+                <h3 className="text-[#2F4156] text-[18px] font-bold mb-4 leading-tight">
                     Has sido agregado a la lista de espera
                 </h3>
                 
-                <p className="text-[#9CA3AF] text-[14px] mb-8 leading-relaxed">
+                <p className="text-[#404040] text-[14px] mb-8 leading-relaxed">
                     Hemos registrado tu reserva. Puedes consultar la información en tu cuenta.
                 </p>
 
                 <Button 
                     onClick={onClose}
-                    className="w-full h-[50px] rounded-full bg-[#2F4156] text-white"
+                    className="w-full h-[50px] rounded-full bg-[#2F4156] !text-[#C4E5F2]"
                 >
                     Continuar
                 </Button>

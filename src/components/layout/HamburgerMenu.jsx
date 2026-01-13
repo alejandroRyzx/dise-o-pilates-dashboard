@@ -8,14 +8,16 @@ const HamburgerMenu = () => {
   const [user, setUser] = useState({
     isAuthenticated: false,
     userName: '',
-    userRole: ''
+    userRole: '',
+    userPhoto: ''
   });
 
   const refreshUser = () => {
     setUser({
       isAuthenticated: localStorage.getItem('isAuthenticated') === 'true',
       userName: localStorage.getItem('userName') || '',
-      userRole: localStorage.getItem('userRole') || ''
+      userRole: localStorage.getItem('userRole') || '',
+      userPhoto: localStorage.getItem('userPhoto') || ''
     });
   };
 
@@ -27,7 +29,9 @@ const HamburgerMenu = () => {
     localStorage.removeItem('isAuthenticated');
     localStorage.removeItem('userName');
     localStorage.removeItem('userRole');
-    setUser({ isAuthenticated: false, userName: '', userRole: '' });
+    localStorage.removeItem('userPhoto');
+    localStorage.removeItem('userEmail');
+    setUser({ isAuthenticated: false, userName: '', userRole: '', userPhoto: '' });
     navigate('/login');
   };
 
@@ -100,12 +104,24 @@ const HamburgerMenu = () => {
         {user.isAuthenticated ? (
             <div className="flex flex-col gap-4 w-full">
                 <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-[20px] border border-gray-100 w-full shadow-sm">
-                    <div className="w-12 h-12 bg-[#CBE4EE] rounded-full flex items-center justify-center text-[#2F4156] shrink-0">
-                        <UserIcon />
-                    </div>
+                    {user.userPhoto ? (
+                        <img 
+                            src={user.userPhoto} 
+                            alt="Profile" 
+                            className="w-12 h-12 rounded-full object-cover shrink-0 border border-gray-200"
+                        />
+                    ) : (
+                        <div className="w-12 h-12 bg-[#CBE4EE] rounded-full flex items-center justify-center text-[#2F4156] shrink-0">
+                            <UserIcon />
+                        </div>
+                    )}
                     <div className="flex flex-col overflow-hidden">
-                        <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Panel Instructor</span>
-                        <span className="text-[17px] text-[#2F4156] font-bold truncate">Instructor {user.userName}</span>
+                        <span className="text-[12px] text-gray-500 font-bold uppercase tracking-wider">
+                            {user.userRole === 'instructor' ? 'Panel Instructor' : 'Mi Perfil'}
+                        </span>
+                        <span className="text-[17px] text-[#2F4156] font-bold truncate">
+                            {user.userRole === 'instructor' ? `Instructor ${user.userName}` : user.userName}
+                        </span>
                     </div>
                 </div>
             </div>

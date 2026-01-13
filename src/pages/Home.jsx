@@ -31,14 +31,14 @@ const Home = () => {
   ];
 
   const [activeReservations, setActiveReservations] = useState([]);
-  const [hasPackages] = useState(true);
+  const [hasPackages, setHasPackages] = useState(false);
+  const [userPackages, setUserPackages] = useState([]);
 
   useEffect(() => {
-    // Cargar reservas desde localStorage
+    // Cargar reservas
     const savedReservations = localStorage.getItem('reservations');
     if (savedReservations) {
       const parsed = JSON.parse(savedReservations);
-      // Convertir el objeto de reservas { id: { data } } a un array enriquecido
       const rList = Object.keys(parsed).map(key => {
         const reservation = parsed[key];
         const classInfo = classesData.find(c => c.id === parseInt(key));
@@ -52,12 +52,26 @@ const Home = () => {
       });
       setActiveReservations(rList);
     }
+
+    // Cargar paquetes comprados
+    const myPackages = localStorage.getItem('myPackages');
+    if (myPackages) {
+        const parsedPackages = JSON.parse(myPackages);
+        if (parsedPackages.length > 0) {
+            setHasPackages(true);
+            setUserPackages(parsedPackages);
+        }
+    }
   }, []);
 
-  const smallPackages = [
-    { id: 1, count: 2, label: 'Clases' },
-    { id: 2, count: 10, label: 'Clases' }
-  ];
+  const handleCtaClick = (destination) => {
+    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    if (!isAuthenticated) {
+        navigate('/login');
+    } else {
+        navigate(destination);
+    }
+  };
 
   return (
     <AnimatedContent
@@ -86,11 +100,11 @@ const Home = () => {
 
       {/* Próxima Reservación */}
       <Card className="mb-6 p-4 rounded-[20px]">
-        <div className="flex justify-between items-baseline mb-4 border-b border-gray-100 pb-2">
-          <Typography variant="h3" className="text-pilates-dark text-[14px] font-bold uppercase tracking-wide">
+        <div className="flex justify-between items-baseline mb-4 border-b border-gray-200 pb-2">
+          <Typography variant="h3" className="text-pilates-dark text-[10px] font-semibold font-['Roboto'] uppercase tracking-wide">
             PRÓXIMA RESERVACIÓN
           </Typography>
-          <Link to="/reservas" className="text-gray-400 text-[12px] font-normal hover:text-pilates-primary transition-colors">
+          <Link to="/reservas" className="text-gray-400 text-[14px] font-normal hover:text-pilates-primary transition-colors">
             Ver todas
           </Link>
         </div>
@@ -103,20 +117,20 @@ const Home = () => {
                 <div 
                     key={res.id}
                     onClick={() => navigate(`/reserva/${res.id}`, { state: { reservation: res } })}
-                    className="flex items-center justify-between p-3 bg-[#F8F8F8] rounded-[15px] cursor-pointer hover:bg-gray-100 transition-colors"
+                    className="flex items-center justify-between p-3 bg-[#E5F0F8] rounded-[15px] cursor-pointer hover:bg-[#DDEBF0] transition-colors"
                 >
                     <div className="flex items-center gap-4">
                     <div className="flex flex-col items-center justify-center min-w-[40px]">
                         <span className="text-[#2F4156] text-[20px] font-bold leading-none">16</span>
                         <span className="text-[#2F4156] text-[10px] font-medium uppercase font-bold">ENE</span>
                     </div>
-                    <div className="w-[1px] h-8 bg-gray-200"></div>
+                    <div className="w-[1px] h-12 bg-[#9CA3AF] opacity-50"></div>
                     <div className="flex flex-col">
                         <span className="text-[#2F4156] text-[16px] font-bold leading-tight">{res.title}</span>
                         {isWaitlist ? (
                             <span className="text-[#E5B45E] text-[10px] font-bold uppercase tracking-wide">EN LISTA DE ESPERA</span>
                         ) : (
-                            <span className="text-[#9CA3AF] text-[11px] font-medium uppercase tracking-wide">ESPACIO RESERVADO: {res.space}</span>
+                            <span className="text-[#9CA3AF] text-[14px] font-medium uppercase tracking-wide">ESPACIO RESERVADO: {res.space}</span>
                         )}
                     </div>
                     </div>
@@ -125,7 +139,7 @@ const Home = () => {
                              <HourglassIcon className="w-5 h-5 text-white" />
                         </div>
                     ) : (
-                        <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center shadow-sm">
+                        <div className="w-6 h-6 rounded-full bg-[#69D596] flex items-center justify-center shadow-sm">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
@@ -137,15 +151,16 @@ const Home = () => {
           </div>
         ) : (
           <div className="flex flex-col items-center py-6">
-            <Typography variant="body1" className="text-[#AEAEAE] mb-4 text-center text-[14px] font-normal">
+            <Typography variant="body1" className="text-[#2F4156] mb-4 text-center text-[14px] font-normal">
               No cuentas con ninguna reservación
             </Typography>
             <Button 
-              variant="secondary" 
-              onClick={() => navigate('/reservas')}
-              className="w-full h-[45px] rounded-full flex items-center justify-center p-0 font-medium text-[14px]"
+              onClick={() => handleCtaClick('/reservas')}
+              className={`w-auto px-16 h-[45px] rounded-full flex items-center justify-center font-medium text-[14px] transition-colors ${
+                'bg-[#2F4156] !text-[#C4E5F2] hover:bg-[#C4E5F2] hover:!text-[#2F4156]'
+              }`}
             >
-              Reservar una clase
+              Reserva clase
             </Button>
           </div>
         )}
@@ -153,23 +168,37 @@ const Home = () => {
 
       {/* Paquetes Widget */}
       <Card className="mb-6 p-4 rounded-[20px]">
-        <div className="flex justify-between items-baseline mb-4 border-b border-gray-100 pb-2">
-          <Typography variant="h3" className="text-pilates-dark text-[14px] font-bold uppercase tracking-wide">
+        <div className="flex justify-between items-baseline mb-4 border-b border-gray-350 pb-2">
+          <Typography variant="h3" className="text-pilates-dark text-[10px] font-semibold font-['Roboto'] uppercase tracking-wide">
             PAQUETES
           </Typography>
-          <Link to="/paquetes" className="text-gray-400 text-[12px] font-normal hover:text-pilates-primary transition-colors">
-            Ver todos
+          <Link to="/paquetes" className="text-gray-400 text-[14px] font-normal hover:text-pilates-primary transition-colors">
+            Ver todas
           </Link>
         </div>
 
-        <div className="flex gap-3">
-          {smallPackages.map((pkg) => (
-             <div key={pkg.id} className="flex-1 bg-[#F8F8F8] rounded-[15px] p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => navigate('/paquetes')}>
-                <span className="text-[#2F4156] text-[32px] font-bold leading-none">{pkg.count}</span>
-                <span className="text-[#9CA3AF] text-[12px] font-medium">{pkg.label}</span>
-             </div>
-          ))}
-        </div>
+        {hasPackages ? (
+            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+              {userPackages.map((pkg, index) => (
+                 <div key={index} className="w-[88px] h-[88px] bg-[#E5F0F8] rounded-[15px] flex flex-col items-center justify-center shrink-0 cursor-pointer hover:bg-[#DDEBF0] transition-colors" onClick={() => navigate('/paquetes')}>
+                    <span className="text-[#2F4156] text-[24px] font-bold leading-none mb-0.5">{pkg.count}</span>
+                    <span className="text-[#2F4156] text-[14px] font-normal leading-none">Clases</span>
+                 </div>
+              ))}
+            </div>
+        ) : (
+            <div className="flex flex-col items-center py-6">
+                <Typography variant="body1" className="text-[#2F4156] mb-6 text-center text-[14px] font-normal">
+                    No cuentas con ningún paquete
+                </Typography>
+                <Button 
+                    onClick={() => handleCtaClick('/paquetes')}
+                    className="w-auto px-24 h-[45px] rounded-full bg-[#2F4156] !text-[#C4E5F2] flex items-center justify-center font-medium text-[14px] hover:bg-[#C4E5F2] hover:!text-[#2F4156]"
+                >
+                    Comprar paquete
+                </Button>
+            </div>
+        )}
       </Card>
     </AnimatedContent>
   );

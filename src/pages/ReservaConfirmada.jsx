@@ -58,6 +58,29 @@ const ReservaConfirmada = () => {
   useEffect(() => {
     setIsLoaded(true);
     // El confeti se muestra desde el inicio y no se detiene automáticamente
+
+    // Change theme color for notch/status bar (Top)
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    const originalThemeColor = metaThemeColor ? metaThemeColor.getAttribute('content') : '#477C91';
+    
+    // Save original html and body background
+    const originalBodyBg = document.body.style.backgroundColor;
+    const originalHtmlBg = document.documentElement.style.backgroundColor;
+
+    if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', '#4FF08D');
+    }
+    // Set bottom areas to beige
+    document.body.style.backgroundColor = '#F3EEEB';
+    document.documentElement.style.backgroundColor = '#F3EEEB';
+
+    return () => {
+        if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', originalThemeColor);
+        }
+        document.body.style.backgroundColor = originalBodyBg;
+        document.documentElement.style.backgroundColor = originalHtmlBg;
+    };
   }, []);
 
   if (!classData) {
@@ -77,7 +100,7 @@ const ReservaConfirmada = () => {
 
   return (
     <div 
-      className={`flex flex-col h-full bg-[#A8E6CF] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+      className={`flex flex-col h-full bg-[#4FF08D] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
       style={{
         paddingTop: 'env(safe-area-inset-top)'
       }}
@@ -90,13 +113,21 @@ const ReservaConfirmada = () => {
       <div className="flex-1 flex flex-col items-center overflow-y-auto min-h-0">
         
         {/* Animated Check Icon */}
-        <div className="w-32 h-32 flex items-center justify-center mb-6 animate-scaleIn relative z-10 mt-6">
-          <Lottie 
-            animationData={CheckAnimation}
-            loop={false}
-            autoplay={true}
-            style={{ width: '100%', height: '100%' }}
-          />
+        <div className="w-20 h-20 flex items-center justify-center mb-6 animate-scaleIn relative z-10 mt-20 bg-[#FF6584] rounded-full shadow-md shrink-0">
+          <svg 
+            width="48" 
+            height="48" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="white" 
+            strokeWidth="4" 
+            strokeLinecap="round" 
+            strokeLinejoin="round"
+          >
+            <polyline 
+                points="20 6 9 17 4 12" 
+            />
+          </svg>
         </div>
 
         {/* Title */}
@@ -105,7 +136,7 @@ const ReservaConfirmada = () => {
         </h1>
         
         {/* Beige Container - Full Width, Rounded Top, Extends to Bottom */}
-        <div className="bg-[#F3EEEB] rounded-t-[35px] w-full flex-1 px-6 pt-6 pb-8 min-h-0">
+        <div className="bg-[#F3EEEB] rounded-t-[35px] w-full flex-1 px-6 pt-6 pb-8 mt-10">
           
           {/* Class Details Card */}
           <div className="bg-white rounded-[25px] p-6 mb-4 shadow-sm max-w-md mx-auto">
@@ -145,16 +176,16 @@ const ReservaConfirmada = () => {
 
           {/* Policy Text - No Card */}
           <div className="mb-4 max-w-md mx-auto mt-14">
-            <h3 className="text-[#2F4156] text-[14px] font-semibold mb-2 text-center" style={{ lineHeight: '20px' }}>Política de cancelaciones:</h3>
+            <h3 className="text-[#2F4156] text-[14px] font-bold mb-2 text-center" style={{ lineHeight: '20px' }}>Política de cancelaciones:</h3>
             <p className="text-[#2F4156] text-[14px] font-normal text-center" style={{ lineHeight: '20px' }}>
-              Recuerda que puedes cancelar tu clase<br />hasta 5 horas de anticipación.
+              Recuerda que puedes cancelar tu clase<br />hasta con 10 horas de anticipación.
             </p>
           </div>
 
           {/* Continue Button */}
           <Button 
             onClick={handleContinue}
-            className="w-full max-w-md mx-auto h-[50px] rounded-full bg-[#2F4156] hover:bg-[#1F2D3D] mt-16"
+            className="w-full max-w-md mx-auto h-[50px] rounded-full bg-[#2F4156] hover:bg-[#1F2D3D] mt-8"
           >
             Continuar
           </Button>

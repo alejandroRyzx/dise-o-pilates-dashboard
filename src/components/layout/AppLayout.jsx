@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import BottomNav from './BottomNav';
 import QrModal from '../modals/QrModal';
@@ -8,6 +8,7 @@ import IconButton from '../ui/IconButton';
 const AppLayout = () => {
   const [isQrOpen, setIsQrOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Define background colors for different routes
   const getBackgroundColor = () => {
@@ -45,7 +46,18 @@ const AppLayout = () => {
       <main className="flex-1 overflow-y-auto overflow-x-hidden relative">
         <Outlet />
       </main>
-      {!isConfirmationPage && !isInstructorHome && !isScannerPage && <BottomNav onQrClick={() => setIsQrOpen(true)} />}
+      {!isConfirmationPage && !isInstructorHome && !isScannerPage && (
+        <BottomNav 
+          onQrClick={() => {
+            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+            if (!isAuthenticated) {
+              navigate('/login');
+            } else {
+              setIsQrOpen(true);
+            }
+          }} 
+        />
+      )}
       <QrModal isOpen={isQrOpen} onClose={() => setIsQrOpen(false)} />
     </div>
   );

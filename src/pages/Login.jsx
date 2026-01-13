@@ -7,10 +7,10 @@ import { auth, googleProvider, signInWithPopup } from '../lib/firebase';
 // SVG Icons
 const GoogleIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M23.7663 12.2764C23.7663 11.4607 23.6999 10.6406 23.5588 9.83807H12.2401V14.4591H18.7217C18.4528 15.9494 17.5885 17.2678 16.323 18.1056V21.1039H20.1901C22.4608 19.0139 23.7663 15.9273 23.7663 12.2764Z" fill="#4285F4"/>
-        <path d="M12.2401 24.0008C15.4764 24.0008 18.2059 22.9382 20.1945 21.1039L16.3274 18.1056C15.2517 18.8375 13.8627 19.252 12.2445 19.252C9.11388 19.252 6.45946 17.1399 5.50705 14.3003H1.5166V17.3912C3.55371 21.4434 7.7029 24.0008 12.2401 24.0008Z" fill="#34A853"/>
-        <path d="M5.5026 14.3003C5.00236 12.8099 5.00236 11.1961 5.5026 9.70575V6.61481H1.5166C-0.185516 10.0056 -0.185516 14.0004 1.5166 17.3912L5.5026 14.3003Z" fill="#FBBC05"/>
-        <path d="M12.2401 4.74966C13.9509 4.7232 15.6044 5.36697 16.8434 6.54867L20.2695 3.12262C18.0963 1.0855 15.2208 -0.0344664 12.2401 0.000808666C7.7029 0.000808666 3.55371 2.55822 1.5166 6.61481L5.5026 9.70575C6.45064 6.86173 9.10947 4.74966 12.2401 4.74966Z" fill="#EA4335"/>
+        <path d="M23.7663 12.2764C23.7663 11.4607 23.6999 10.6406 23.5588 9.83807H12.2401V14.4591H18.7217C18.4528 15.9494 17.5885 17.2678 16.323 18.1056V21.1039H20.1901C22.4608 19.0139 23.7663 15.9273 23.7663 12.2764Z" fill="black"/>
+        <path d="M12.2401 24.0008C15.4764 24.0008 18.2059 22.9382 20.1945 21.1039L16.3274 18.1056C15.2517 18.8375 13.8627 19.252 12.2445 19.252C9.11388 19.252 6.45946 17.1399 5.50705 14.3003H1.5166V17.3912C3.55371 21.4434 7.7029 24.0008 12.2401 24.0008Z" fill="black"/>
+        <path d="M5.5026 14.3003C5.00236 12.8099 5.00236 11.1961 5.5026 9.70575V6.61481H1.5166C-0.185516 10.0056 -0.185516 14.0004 1.5166 17.3912L5.5026 14.3003Z" fill="black"/>
+        <path d="M12.2401 4.74966C13.9509 4.7232 15.6044 5.36697 16.8434 6.54867L20.2695 3.12262C18.0963 1.0855 15.2208 -0.0344664 12.2401 0.000808666C7.7029 0.000808666 3.55371 2.55822 1.5166 6.61481L5.5026 9.70575C6.45064 6.86173 9.10947 4.74966 12.2401 4.74966Z" fill="black"/>
     </svg>
 );
 
@@ -38,19 +38,20 @@ const Login = () => {
           localStorage.setItem('userName', user.displayName);
           localStorage.setItem('userPhoto', user.photoURL);
           localStorage.setItem('userRole', 'client'); // Default role
+          localStorage.setItem('isAuthenticated', 'true');
           
           navigate('/');
       } catch (error) {
           console.error("Error during Google login:", error);
           if (error.code !== 'auth/popup-closed-by-user') {
-            alert("Error al iniciar sesión con Google. Por favor, inténtalo de nuevo.");
+            alert(`Error de autenticación: ${error.code}\n${error.message}`);
           }
       }
   };
 
   return (
     <div 
-      className="min-h-screen w-full bg-white"
+      className="min-h-screen w-full bg-white animate-fadeIn"
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)',
@@ -68,7 +69,7 @@ const Login = () => {
 
           {/* Header Strings */}
           <div className="flex flex-col items-center mb-8 text-center pt-8">
-               <Typography variant="h1" className="text-[#2F4156] font-bold text-[24px] mb-4">
+               <Typography variant="h1" className="text-[#2F4156] font-semibold text-[22px] mb-4">
                   Iniciar sesión o registrarse
                </Typography>
                <Typography variant="body2" className="text-gray-500 text-[14px] leading-relaxed max-w-[300px]">

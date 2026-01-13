@@ -1,40 +1,47 @@
 import Modal from '../ui/Modal';
 import Typography from '../ui/Typography';
+import QrValido from '../../assets/icons/qr.png';
 
 const QrModal = ({ isOpen, onClose }) => {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} position="bottom">
-      <div className="flex flex-col items-center p-6 pt-2 h-full relative">
+    <Modal isOpen={isOpen} onClose={onClose} position="bottom" fullWidth={true} noPadding={true}>
+      <div className="flex flex-col items-center pt-8 pb-10 px-6 h-full relative w-full">
         
-        {/* QR Code Container */}
-        <div className="mt-8 mb-6 relative">
-            {/* Corner Markers (Simulated) */}
-            <div className="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-black rounded-tl-lg"></div>
-            <div className="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-black rounded-tr-lg"></div>
-            <div className="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-black rounded-bl-lg"></div>
-            <div className="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-black rounded-br-lg"></div>
+        {/* Close Button Mobile */}
+        <button 
+            onClick={onClose}
+            className="absolute top-6 right-6 p-2 text-gray-800 z-10"
+        >
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
 
-            <div className="p-4">
-                {/* QR Placeholder - Replace with real QR later */}
-               <svg width="180" height="180" viewBox="0 0 24 24" fill="black">
-                 <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zM3 15h6v6H3v-6zm2 2v2h2v-2H5zM15 3h6v6h-6V3zm2 2v2h2V5h-2zM7 7h2v2H7V7zm8 0h2v2h-2V7zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
-               </svg>
+        {/* QR Code Container */}
+        <div className="mt-6 mb-6 relative">
+            <div className="p-0">
+                <img 
+                    src={QrValido} 
+                    alt="Código QR" 
+                    className="w-[300px] h-[286px] object-contain"
+                />
             </div>
         </div>
 
         {/* User Info */}
         <div className="text-center mb-8">
-            <Typography variant="h3" className="text-xl font-bold text-gray-800">
+            <Typography variant="h3" className="text-[18px] font-[400] font-['Roboto'] text-[#2F4156]">
                 Carolina Linares
             </Typography>
-            <Typography variant="body1" className="text-gray-500 mt-1 font-medium">
+            <Typography variant="body1" className="text-[#2F4156] mt-1 font-bold text-[18px]">
                 ID: 234576
             </Typography>
         </div>
 
         {/* Classes Available Button/Badge */}
-        <div className="w-full bg-[#F3F4F6] py-3 rounded-lg text-center mb-4">
-            <span className="text-gray-700 font-semibold text-sm">2 clases disponibles</span>
+        <div className="w-[85%] bg-[#EDEDED] py-4 rounded-[12px] text-center shadow-sm">
+            <span className="text-[#2F4156] font-semibold text-[18px]">2 clases disponibles</span>
         </div>
 
       </div>

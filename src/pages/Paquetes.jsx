@@ -10,13 +10,13 @@ const PackageCard = ({ count, label, title, validity, price, onBuy }) => {
       {/* Count Section */}
       <div className="flex flex-col items-center justify-center w-[75px] h-[75px] bg-[#F8F9FA] rounded-[15px] shrink-0">
         <span className="text-[#2F4156] text-[32px] font-bold leading-none -mt-1">{count}</span>
-        <span className="text-[#2F4156] text-[11px] font-bold">{label}</span>
+        <span className="text-[#2F4156] text-[14px] font-semibold">{label}</span>
       </div>
 
       {/* Info Section */}
       <div className="flex flex-col flex-1 justify-center gap-0.5 min-w-0">
-        <span className="text-[#2F4156] text-[13px] font-bold uppercase leading-tight truncate">{title}</span>
-        <span className="text-[#9CA3AF] text-[11px] font-normal truncate">{validity}</span>
+        <span className="text-[#2F4156] text-[14px] font-semibold uppercase leading-tight truncate">{title}</span>
+        <span className="text-[#9CA3AF] text-[14px] font-normal truncate">{validity}</span>
         <span className="text-[#597C8E] text-[18px] font-bold mt-1">{price}</span>
       </div>
 
@@ -48,7 +48,12 @@ const Paquetes = () => {
   ];
 
   const handleBuy = (pkg) => {
-    navigate('/checkout', { state: { packageData: pkg } });
+    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    if (!isAuthenticated) {
+        navigate('/login');
+    } else {
+        navigate('/checkout', { state: { packageData: pkg } });
+    }
   };
 
   return (

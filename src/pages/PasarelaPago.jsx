@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Lottie from 'lottie-react';
 import Typography from '../components/ui/Typography';
 import Button from '../components/ui/Button';
@@ -36,19 +36,35 @@ const Confetti = () => {
 
 const PasarelaPago = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [status, setStatus] = useState('processing'); // 'processing' | 'success'
 
   useEffect(() => {
     // Simulate payment processing time, then switch to success
     const timer = setTimeout(() => {
       setStatus('success');
+      
+      // Save purchased package
+      if (location.state?.packageData) {
+          const purchasedPkg = location.state.packageData;
+          const existingPackages = JSON.parse(localStorage.getItem('myPackages') || '[]');
+          
+          // Avoid duplicates if valid same ID? (Optional, but good practice)
+          // For now, simpler is better as per user flow request
+          existingPackages.push({
+              ...purchasedPkg,
+              purchaseDate: new Date().toISOString()
+          });
+          
+          localStorage.setItem('myPackages', JSON.stringify(existingPackages));
+      }
     }, 3000);
 
     return () => clearTimeout(timer);
   }, []);
 
   const handleContinue = () => {
-    navigate('/paquetes');
+    navigate('/');
   };
 
   if (status === 'success') {

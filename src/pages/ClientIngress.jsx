@@ -42,22 +42,22 @@ const ClientIngress = () => {
 
                         <div className="w-full space-y-6 mb-8">
                             <div className="flex flex-col">
-                                <span className="text-gray-400 text-[13px] mb-1">Nombre</span>
+                                <span className="text-gray-400 text-[12px] mb-1">Nombre</span>
                                 <span className="text-[#2F4156] text-[17px] font-bold">Rubén Aguirre Vilanova</span>
                             </div>
 
                             <div className="flex flex-col">
-                                <span className="text-gray-400 text-[13px] mb-1">Clase:</span>
+                                <span className="text-gray-400 text-[12px] mb-1">Clase:</span>
                                 <span className="text-[#2F4156] text-[17px] font-medium">Full Body</span>
                             </div>
 
                             <div className="flex w-full">
                                 <div className="flex-1 flex flex-col">
-                                    <span className="text-gray-400 text-[13px] mb-1">Fecha</span>
+                                    <span className="text-gray-400 text-[12px] mb-1">Fecha</span>
                                     <span className="text-[#2F4156] text-[16px] font-bold">26/02/2026</span>
                                 </div>
                                 <div className="flex-1 flex flex-col">
-                                    <span className="text-gray-400 text-[13px] mb-1">Hora:</span>
+                                    <span className="text-gray-400 text-[12px] mb-1">Hora:</span>
                                     <span className="text-[#2F4156] text-[16px] font-medium">9:00pm - 12:00m</span>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@ const ClientIngress = () => {
                     </div>
 
                     {/* Status Banner */}
-                    <div className="bg-[#2F4156] py-3 w-full flex justify-center border-b border-white/10 uppercase font-bold tracking-widest text-[13px] text-white">
+                    <div className="bg-[#2F4156] py-3 w-full flex justify-center border-b border-white/10 uppercase font-bold tracking-widest text-[12px] text-white">
                         INGRESO HABILITADO
                     </div>
 
