@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Typography from '../components/ui/Typography';
 import StaggeredList from '../components/animatedComponents/StaggeredList';
 import InformacionPersonalIcon from '../assets/icons/informacionpersonal.svg';
@@ -110,6 +111,18 @@ const MenuRow = ({ icon, label, onClick, iconSize = 20 }) => (
 
 const MiCuenta = () => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Clear all auth related items
+    localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userName');
+    
+    // Redirect to login
+    navigate('/login');
+  };
 
   useEffect(() => {
     setIsLoaded(true);
@@ -145,7 +158,7 @@ const MiCuenta = () => {
             </div>
         </div>
 
-        <StaggeredList className="pb-24 pt-14" delay={0.1}>
+        <StaggeredList className="pb-8 pt-14" delay={0.1}>
             
             {/* Profile Info */}
             <div className="flex flex-col items-center mb-6">
@@ -191,7 +204,11 @@ const MiCuenta = () => {
             </div>
 
             {/* Logout Button */}
-            <button className="w-full bg-white rounded-[15px] py-3 flex items-center justify-center gap-2 shadow-sm mb-12 hover:bg-gray-50 active:scale-95 transition-all text-[#597C8E]">
+            {/* Logout Button */}
+            <button 
+                onClick={handleLogout}
+                className="w-full bg-white rounded-[15px] py-3 flex items-center justify-center gap-2 shadow-sm mb-4 hover:bg-gray-50 active:scale-95 transition-all text-[#597C8E]"
+            >
                 <div className="rotate-180">
                     <LogoutIcon />
                 </div>

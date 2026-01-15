@@ -59,15 +59,15 @@ const Paquetes = () => {
   return (
     <div className={`flex flex-col h-full bg-[#CBE4EE] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       {/* Header */}
-      <div className="px-6 pt-2 pb-6 md:pt-10 md:pb-10">
+      <div className="px-6 pt-0 pb-3 md:pt-10 md:pb-6">
         <Typography variant="h1" className="text-[#2F4156] text-[24px] font-bold">
           Paquetes y membresías
         </Typography>
       </div>
 
       {/* Content Sheet */}
-      <div className="flex-1 bg-[#F5F2EF] rounded-t-[35px] px-5 pt-8 overflow-y-auto">
-        <StaggeredList className="flex flex-col gap-3 pb-24" delay={0.1}>
+      <div className="flex-1 bg-[#F5F2EF] rounded-t-[35px] px-5 pt-4 overflow-y-auto">
+        <StaggeredList className="flex flex-col gap-3 pb-8" delay={0.1}>
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} {...pkg} onBuy={() => handleBuy(pkg)} />
           ))}

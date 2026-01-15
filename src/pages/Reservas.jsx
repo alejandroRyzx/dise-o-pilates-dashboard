@@ -560,17 +560,17 @@ const Reservas = () => {
       {/* Content Sheet */}
       <div 
         className="flex-1 bg-[#F5F2EF] rounded-t-[35px] responsive-container overflow-y-auto smooth-scroll"
-        style={{ paddingTop: 'clamp(12px, 3vw, 24px)' }}
+        style={{ paddingTop: 'clamp(8px, 2vw, 12px)' }}
       >
         
         {/* Location Badge */}
-        <div className="mb-4">
+        <div className="mb-4 mt-2">
             <span className="inline-block bg-[#2F4156] text-white text-[12px] font-medium px-4 py-1.5 rounded-full shadow-sm">
                 Surf City
             </span>
         </div>
 
-        <StaggeredList className="pb-24" delay={0.1}>
+        <StaggeredList className="pb-8" delay={0.1}>
           {classes.map((classData) => {
             const reservation = reservations[classData.id];
             return (
